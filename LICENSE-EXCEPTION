@@ -1,0 +1,34 @@
+Ignition Half-Life: additional permission under GNU GPL version 3 section 7
+
+Copyright (C) 2026 Mike Dillmann (DivCurl)
+
+If you modify this Program, or any covered work, by linking or combining it with the Half-Life
+game libraries built from the Half-Life 1 SDK (hlsdk-portable), or a modified version of those
+libraries, containing parts covered by the terms of Valve's Half Life 1 SDK License, the
+licensors of this Program grant you additional permission to convey the resulting work. You must
+obey the GNU General Public License in all respects for all of the code used other than those
+libraries.
+
+This permission covers all of this project's own work:
+
+- the gateway module's source (ignition-module/), except the three Chicory classes it carries
+  changed (com/dylibso/chicory/runtime/InterpreterMachine.java,
+  com/dylibso/chicory/compiler/internal/Shaded.java and
+  com/dylibso/chicory/compiler/internal/WasmAnalyzer.java), which keep Chicory's Apache License
+  2.0;
+- the multiplayer server's platform layer (server/wasi/), compiled into the engine the gateway
+  runs with the game code;
+- the play page and its scripts (client/web/), and the start and admin pages' scripts
+  (ignition-module/gateway/src/main/resources/static/);
+- the build and deployment scripts (scripts/);
+- the author's own changes in the engine patches (engine/patches/) to Xash3D FWGS and mainui_cpp.
+
+The third-party code the patches change keeps its own license (CREDITS.md): this permission is
+granted only for the author's changes to Xash3D FWGS and mainui_cpp. Patch 04 changes a build
+script in hlsdk-portable's tree (scripts/waifulib/xcompile.py, Copyright (C) 2018 a1batross), which
+is under the GNU GPL version 3 or later, not Valve's license; the patch keeps that license, and
+this permission doesn't cover it.
+
+If you modify a file covered by this permission, you may extend this permission to your version
+of the file, but you are not obligated to do so. If you do not wish to do so, delete this
+permission statement from your version.

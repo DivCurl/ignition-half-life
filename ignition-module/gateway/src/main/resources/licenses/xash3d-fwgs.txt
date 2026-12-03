@@ -1,0 +1,38 @@
+Xash3D FWGS (https://github.com/FWGS/xash3d-fwgs): the engine of the browser client, and of the
+multiplayer server on the gateway (its dedicated server, built for WASI).
+Copyright (C) 2007-2026 Uncle Mike and Xash3D FWGS contributors.
+
+Licensed under the GNU General Public License, version 3 or (at your option) any later
+version: the same text as this project's LICENSE (/system/halflife/licenses/LICENSE).
+Built from the pinned commit with this project's patches (engine/patches/).
+
+Valve material inside the engine. Not everything in it is the engine authors' own:
+
+- 33 of its headers come from Valve's Half-Life SDK and carry Valve's notice (below). They
+  hold declarations only (structures, types, constants, macros), no function bodies:
+  common/beamdef.h, common/cl_entity.h, common/con_nprint.h, common/const.h, common/demo_api.h,
+  common/entity_state.h, common/entity_types.h, common/event_api.h, common/event_args.h,
+  common/event_flags.h, common/ivoicetweak.h, common/net_api.h, common/qfont.h, common/r_efx.h,
+  common/r_studioint.h, common/ref_params.h, common/screenfade.h, common/studio_event.h,
+  common/triangleapi.h, common/wadfile.h, common/weaponinfo.h, engine/alias.h, engine/cdll_int.h,
+  engine/custom.h, engine/customentity.h, engine/edict.h, engine/eiface.h, engine/progdefs.h,
+  engine/shake.h, engine/sprite.h, engine/studio.h, pm_shared/pm_defs.h, pm_shared/pm_info.h
+- Its studio model code (ref/gl/gl_studio.c, ref/soft/r_studio.c, engine/common/mod_studio.c,
+  and parts of ref/gl/gl_alias.c) is adapted from the SDK's cl_dll/StudioModelRenderer.cpp, Valve's comments
+  included. Those files carry the engine's GPL v3 headers.
+
+Valve's notice, as those headers carry it:
+
+Copyright (c) 1996-2002, Valve LLC. All rights reserved.
+
+This product contains software technology licensed from Id
+Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc.
+All Rights Reserved.
+
+Use, distribution, and modification of this source code and/or resulting
+object code is restricted to non-commercial enhancements to products from
+Valve LLC.  All other use, distribution, or modification is prohibited
+without written permission from Valve LLC.
+
+Those parts are offered only as Valve's notice allows: free, for non-commercial use. This project
+as a whole is for personal, non-commercial use only.

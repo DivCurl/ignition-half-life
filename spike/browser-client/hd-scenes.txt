@@ -1,0 +1,38 @@
+# HD models against the original ones (spike/browser-client/tools/Showcase.java), the same scenes
+# with the Player bar's Models set to MODELS (replace it with hd or original first):
+#   java spike/browser-client/tools/Showcase.java CHROME SCRIPT OUT PROFILE
+# Against the test gateway (halflife-test, 18091) with valve_hd imported.
+size 1920 1115
+
+page http://127.0.0.1:18091/system/halflife/
+js localStorage.setItem('hl.models', 'MODELS'), 'models MODELS'
+
+# Anomalous Materials: a scientist and a guard ahead, the pistol in hand
+start c1a0 2
+waitload
+cheats
+cmd god; notarget; impulse 101
+sleep 4000
+cmd weapon_9mmhandgun
+sleep 1500
+ahead monster_scientist 120 -35
+ahead monster_barney 150 45
+sleep 2500
+js JSON.stringify({ models: report.models, hdMounted: hl.mounted.has('hd'), heapMB: Math.round(wasmMemory.buffer.byteLength / 1048576), fps: Math.round(hl.fps) })
+shot c1a0.png page
+cmd weapon_9mmAR
+sleep 2000
+shot c1a0-mp5.png page
+
+# Unforeseen Consequences: a zombie in the lab corridor after the accident
+page http://127.0.0.1:18091/system/halflife/
+start c1a1 2
+waitload
+cheats
+cmd god; notarget; impulse 101
+sleep 3000
+cmd weapon_shotgun
+at 450 2090 756 186 4
+sleep 2000
+js JSON.stringify({ models: report.models, heapMB: Math.round(wasmMemory.buffer.byteLength / 1048576), fps: Math.round(hl.fps) })
+shot c1a1.png page

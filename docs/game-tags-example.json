@@ -1,0 +1,44 @@
+{
+  "tags": [
+    {
+      "name": "Totals",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "FragLimitReached",
+          "tagType": "AtomicTag",
+          "alarms": [
+            {
+              "name": "Game Frag Limit Reached",
+              "mode": "Equality",
+              "setpointA": 1.0,
+              "priority": "Diagnostic",
+              "ackMode": "Auto",
+              "displayPath": "Game (not plant): Half-Life frag limit reached"
+            }
+          ],
+          "eventScripts": [
+            {
+              "eventid": "valueChanged",
+              "script": "\tif not initialChange and currentValue.value:\n\t\tsystem.util.getLogger(\"GameHalfLife\").info(\"Frag limit: %s\" % system.tag.readBlocking([\"[GameHalfLife]Totals/LastEvent\"])[0].value)"
+            }
+          ]
+        },
+        {
+          "name": "KillsLast10s",
+          "tagType": "AtomicTag",
+          "alarms": [
+            {
+              "name": "Game Kill Streak",
+              "mode": "AboveValue",
+              "setpointA": 5.0,
+              "priority": "Diagnostic",
+              "ackMode": "Auto",
+              "displayPath": "Game (not plant): Half-Life kill streak"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+progs.dat: progs version 7, 3280 functions
+csprogs.dat: progs version 7, 2269 functions
+QuakeC classes: 216, spawnfunc_ names: 221, entityDefs: 85
+
+classnames used by the 125 maps: 177; with a spawn function in progs.dat: 156
+
+MISSING, used in campaign/training maps (17):
+  info_player_start              181 uses in 102 maps  e.g. c0a0 c0a0a c0a0b c0a0c c0a0d c0a0e
+  env_sound                      984 uses in  81 maps  e.g. c1a0 c1a0a c1a0b c1a0c c1a0e c1a1
+  light_spot                    1173 uses in  72 maps  e.g. c0a0 c0a0a c0a0b c0a0c c0a0d c1a0
+  info_target                    839 uses in  53 maps  e.g. c0a0a c0a0c c1a0a c1a0b c1a0c c1a0d
+  func_water                     174 uses in  31 maps  e.g. c1a0e c1a1c c1a2 c1a4b c1a4d c1a4f
+  ammo_glockclip                  32 uses in  12 maps  e.g. c1a1a c1a1b c1a1c c1a2 c1a2a c1a2b
+  info_teleport_destination      103 uses in  12 maps  e.g. c2a3d c2a3e c3a2b c3a2c c3a2d c3a2f
+  weaponbox                       30 uses in   9 maps  e.g. c3a2d c4a1a c4a1b c4a1d c4a1e c4a2
+  aiscripted_sequence             13 uses in   6 maps  e.g. c1a4i c2a3c c2a5f c4a1b c4a1c c4a1d
+  ammo_mp5clip                    60 uses in   6 maps  e.g. c1a3a c1a3d c2a2b1 c2a5b t0a0b t0a0b2
+  ammo_mp5grenades                35 uses in   6 maps  e.g. c2a2b1 c2a3a c2a5b c4a1d t0a0b t0a0b2
+  xen_tree                        24 uses in   4 maps  e.g. c4a1b c4a2 c4a2a c4a2b
+  func_tankrocket                  4 uses in   3 maps  e.g. c2a2e c2a2f c2a5b
+  info_bigmomma                   28 uses in   3 maps  e.g. c4a2 c4a2a c4a2b
+  func_tanklaser                   5 uses in   2 maps  e.g. c3a1b c4a1
+  ammo_9mmARclip                   1 uses in   1 maps  e.g. c2a4f
+  env_blood                        1 uses in   1 maps  e.g. c4a2b
+
+MISSING, used only in other maps (4):
+  info_player_coop                 3 uses  subtransit
+  info_player_deathmatch         322 uses  boot_camp bounce contamination crossfire datacore disposal
+  item_antidote                    1 uses  datacore
+  monster_grunt_repel              2 uses  hldemo3
+
+PRESENT (156): classname, uses, campaign maps, how spawned
+  ambient_generic               2018  101  QuakeC class
+  ammo_357                        52    7  QuakeC class
+  ammo_9mmAR                     151   16  QuakeC class
+  ammo_9mmbox                      2    0  QuakeC class
+  ammo_9mmclip                    71   10  QuakeC class
+  ammo_ARgrenades                109   11  QuakeC class
+  ammo_buckshot                  146   23  QuakeC class
+  ammo_crossbow                  102   11  QuakeC class
+  ammo_gaussclip                 127   12  QuakeC class
+  ammo_rpgclip                   152    6  QuakeC class
+  cycler                          39    8  QuakeC class
+  env_beam                       725   56  QuakeC class
+  env_beverage                    20    7  QuakeC class
+  env_bubbles                     66   16  QuakeC class
+  env_explosion                  298   39  QuakeC class
+  env_fade                        67   24  QuakeC class
+  env_funnel                       4    3  QuakeC class
+  env_global                      17    9  QuakeC class
+  env_glow                       946   32  QuakeC class
+  env_laser                       78   12  QuakeC class
+  env_message                     89   13  QuakeC class
+  env_render                     128   28  QuakeC class
+  env_shake                      224   45  QuakeC class
+  env_shooter                    292   35  QuakeC class
+  env_spark                      199   42  QuakeC class
+  env_sprite                    1442   61  QuakeC class
+  func_breakable                2106   89  QuakeC class
+  func_button                    360   65  QuakeC class
+  func_conveyor                   97    7  QuakeC class
+  func_door                      792   82  QuakeC class
+  func_door_rotating             253   55  QuakeC class
+  func_friction                  118   14  QuakeC class
+  func_guntarget                  14    2  QuakeC class
+  func_healthcharger             141   51  QuakeC class
+  func_illusionary               973   69  QuakeC class
+  func_ladder                    301   70  QuakeC class
+  func_monsterclip               156   23  QuakeC class
+  func_mortar_field               12    3  QuakeC class
+  func_pendulum                   70   12  QuakeC class
+  func_plat                        2    0  QuakeC class
+  func_platrot                     6    4  QuakeC class
+  func_pushable                  328   50  QuakeC class
+  func_recharge                   49   23  QuakeC class
+  func_rot_button                 36   18  QuakeC class
+  func_rotating                  144   41  QuakeC class
+  func_tank                       24   11  QuakeC class
+  func_tankcontrols               17    6  QuakeC class
+  func_tankmortar                  9    4  QuakeC class
+  func_trackautochange             2    2  QuakeC class
+  func_trackchange                 4    4  QuakeC class
+  func_tracktrain                 41   27  QuakeC class
+  func_train                     253   45  QuakeC class
+  func_traincontrols               2    2  QuakeC class
+  func_wall                     2752  101  QuakeC class
+  func_wall_toggle                78   23  QuakeC class
+  game_text                        1    0  QuakeC class
+  gibshooter                      37   10  QuakeC class
+  info_intermission               42    0  QuakeC class
+  info_node                     5301   89  QuakeC class
+  info_node_air                  261    7  QuakeC class
+  infodecal                     1925   76  QuakeC class
+  item_battery                   227   28  QuakeC class
+  item_healthkit                 273   40  QuakeC class
+  item_longjump                   20    2  QuakeC class
+  item_suit                        3    1  QuakeC class
+  light                         2847   95  QuakeC class
+  light_environment              112   29  QuakeC class
+  momentary_door                  14    9  QuakeC class
+  momentary_rot_button            14    9  QuakeC class
+  monster_furniture                2    2  QuakeC class
+  monster_generic                 82   17  QuakeC class
+  monster_tripmine                67   14  QuakeC class
+  monstermaker                   331   47  QuakeC class
+  multi_manager                 1098   95  QuakeC class
+  multisource                    190   45  QuakeC class
+  path_corner                    917   51  QuakeC class
+  path_track                     825   30  QuakeC class
+  player_loadsaved                19   13  QuakeC class
+  player_weaponstrip               4    2  QuakeC class
+  scripted_sentence              203   39  QuakeC class
+  scripted_sequence              499   68  QuakeC class
+  speaker                         33   15  QuakeC class
+  target_cdaudio                  14   10  QuakeC class
+  trigger_auto                   149   48  QuakeC class
+  trigger_autosave               167   74  QuakeC class
+  trigger_camera                   2    2  QuakeC class
+  trigger_cdaudio                 28   26  QuakeC class
+  trigger_changelevel            245  103  QuakeC class
+  trigger_endsection               2    1  QuakeC class
+  trigger_gravity                 27    6  QuakeC class
+  trigger_hurt                   314   67  QuakeC class
+  trigger_monsterjump              2    1  QuakeC class
+  trigger_multiple               299   51  QuakeC class
+  trigger_once                   718   88  QuakeC class
+  trigger_push                   185   28  QuakeC class
+  trigger_relay                  390   59  QuakeC class
+  trigger_teleport               124   16  QuakeC class
+  trigger_transition              35   24  QuakeC class
+  world_items                     27   11  QuakeC class
+  worldspawn                     126  103  QuakeC class
+  xen_hair                        35    3  QuakeC class
+  xen_plantlight                  76    7  QuakeC class
+  xen_spore_large                  4    2  QuakeC class
+  xen_spore_medium                15    4  QuakeC class
+  xen_spore_small                 30    4  QuakeC class
+  weapon_357                      28    4  entityDef -> NSItem
+  weapon_9mmAR                    84    3  entityDef -> NSItem
+  weapon_9mmhandgun                3    1  entityDef -> NSItem
+  weapon_crossbow                 29    2  entityDef -> NSItem
+  weapon_crowbar                   6    5  entityDef -> NSItem
+  weapon_egon                     19    2  entityDef -> NSItem
+  weapon_gauss                    25    2  entityDef -> NSItem
+  weapon_handgrenade             127   18  entityDef -> NSItem
+  weapon_hornetgun                17    2  entityDef -> NSItem
+  weapon_rpg                      34    5  entityDef -> NSItem
+  weapon_satchel                 128   12  entityDef -> NSItem
+  weapon_shotgun                  72   11  entityDef -> NSItem
+  weapon_snark                    32    5  entityDef -> NSItem
+  weapon_tripmine                109    8  entityDef -> NSItem
+  monster_alien_grunt             42   11  entityDef -> NSMonster
+  monster_alien_slave             98   21  entityDef -> NSMonster
+  monster_bigmomma                 1    1  entityDef -> NSMonster
+  monster_bullchicken             42   20  entityDef -> NSMonster
+  monster_gargantua                5    4  entityDef -> NSMonster
+  monster_headcrab               185   41  entityDef -> NSMonster
+  monster_hevsuit_dead            22    8  entityDef -> NSMonster
+  monster_hgrunt_dead             35   14  entityDef -> NSMonster
+  monster_houndeye                43   10  entityDef -> NSMonster
+  monster_scientist_dead          67   22  entityDef -> NSMonster
+  monster_zombie                  42   19  entityDef -> NSMonster
+  monster_human_grunt            179   31  entityDef -> NSSquadMonster
+  monster_alien_controller        18    5  entityDef -> NSTalkMonster
+  monster_apache                   4    4  entityDef -> NSTalkMonster
+  monster_barnacle                89   21  entityDef -> NSTalkMonster
+  monster_barney                  47   31  entityDef -> NSTalkMonster
+  monster_barney_dead             20   16  entityDef -> NSTalkMonster
+  monster_cockroach              215   16  entityDef -> NSTalkMonster
+  monster_flyer_flock              3    1  entityDef -> NSTalkMonster
+  monster_gman                    15    9  entityDef -> NSTalkMonster
+  monster_human_assassin           7    2  entityDef -> NSTalkMonster
+  monster_ichthyosaur              5    5  entityDef -> NSTalkMonster
+  monster_leech                  105    7  entityDef -> NSTalkMonster
+  monster_miniturret               4    3  entityDef -> NSTalkMonster
+  monster_nihilanth                1    1  entityDef -> NSTalkMonster
+  monster_osprey                   3    3  entityDef -> NSTalkMonster
+  monster_rat                      8    3  entityDef -> NSTalkMonster
+  monster_scientist              106   32  entityDef -> NSTalkMonster
+  monster_sentry                  28   12  entityDef -> NSTalkMonster
+  monster_sitting_scientist        9    4  entityDef -> NSTalkMonster
+  monster_tentacle                 8    3  entityDef -> NSTalkMonster
+  monster_turret                   1    1  entityDef -> NSTalkMonster
+  weapon_python                    1    0  entityDef -> weapon_357
+  weapon_mp5                       6    4  entityDef -> weapon_9mmAR
+  weapon_glock                     3    2  entityDef -> weapon_9mmhandgun
+  cycler_sprite                    3    1  spawnfunc
+  info_landmark                  250  103  spawnfunc

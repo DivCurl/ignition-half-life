@@ -1,0 +1,44 @@
+--- a/com/dylibso/chicory/runtime/InterpreterMachine.java	2026-03-24 17:43:00.000000000 -0400
++++ b/com/dylibso/chicory/runtime/InterpreterMachine.java	2026-11-29 17:41:33.761805800 -0500
+@@ -2713,11 +2713,16 @@
+ 
+         int funcId = table.requiredRef(funcTableIdx);
+         var refInstance = requireNonNullElse(table.instance(funcTableIdx), instance);
+-        var type = refInstance.type(typeId);
+-
+-        // Verify type match using nominal type indices
++        // ignition-half-life spike patch: a table shared by several instances (dynamic linking)
++        // holds functions of other modules, whose type indices aren't the caller's. Compare the
++        // caller's expected type with the callee's actual one structurally then.
+         var actualTypeIdx = refInstance.functionType(funcId);
+-        verifyIndirectCallByTypeIdx(actualTypeIdx, typeId, refInstance.module().typeSection());
++        var type = refInstance == instance ? refInstance.type(typeId) : refInstance.type(actualTypeIdx);
++        if (refInstance == instance) {
++            verifyIndirectCallByTypeIdx(actualTypeIdx, typeId, refInstance.module().typeSection());
++        } else if (!instance.type(typeId).equals(type)) {
++            throw new ChicoryException("indirect call type mismatch");
++        }
+ 
+         var refMachine = refInstance.getMachine().getClass();
+         if (!refInstance.equals(instance) && !refMachine.equals(instance.getMachine().getClass())) {
+@@ -2835,11 +2840,16 @@
+ 
+         int funcId = table.requiredRef(funcTableIdx);
+         var refInstance = requireNonNullElse(table.instance(funcTableIdx), instance);
+-        var type = refInstance.type(typeId);
+-
+-        // Verify type match using nominal type indices
++        // ignition-half-life spike patch: a table shared by several instances (dynamic linking)
++        // holds functions of other modules, whose type indices aren't the caller's. Compare the
++        // caller's expected type with the callee's actual one structurally then.
+         var actualTypeIdx = refInstance.functionType(funcId);
+-        verifyIndirectCallByTypeIdx(actualTypeIdx, typeId, refInstance.module().typeSection());
++        var type = refInstance == instance ? refInstance.type(typeId) : refInstance.type(actualTypeIdx);
++        if (refInstance == instance) {
++            verifyIndirectCallByTypeIdx(actualTypeIdx, typeId, refInstance.module().typeSection());
++        } else if (!instance.type(typeId).equals(type)) {
++            throw new ChicoryException("indirect call type mismatch");
++        }
+ 
+         // given a list of param types, let's pop those params off the stack
+         // and pass as args to the function call

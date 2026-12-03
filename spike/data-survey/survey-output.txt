@@ -1,0 +1,236 @@
+== extensions, valve/ ==
+  .bsp       125     224.2 MB
+  .tga       388      62.3 MB
+  .wav      2542      61.9 MB
+  .mp3        27      53.2 MB
+  .wad         8      46.2 MB
+  .mdl       323      19.8 MB
+  .spr       384      16.3 MB
+  .bmp       168      15.1 MB
+  .so          3      12.2 MB
+  .avi         2       8.5 MB
+  .nod        95       2.8 MB
+  .dylib       3       2.5 MB
+  .dll         5       2.5 MB
+  .webm        1       2.2 MB
+  .vdf        12       0.2 MB
+  .icns        1       0.2 MB
+  .txt        49       0.2 MB
+  .res        43       0.1 MB
+  .nrp         3       0.1 MB
+  .lmp         3       0.1 MB
+  .sc         20       0.0 MB
+  .lst         6       0.0 MB
+  .cfg        32       0.0 MB
+  .ttf         1       0.0 MB
+  .ico         1       0.0 MB
+  .scr         2       0.0 MB
+  .rc          1       0.0 MB
+  .gam         1       0.0 MB
+  .inf         1       0.0 MB
+== extensions, valve_hd/ ==
+  .mdl       104       8.7 MB
+  .wav         8       0.2 MB
+  .spr         3       0.1 MB
+  valve_hd\models: 104 files, e.g. ['Hgrunt03.mdl', 'agibs.mdl', 'agrunt.mdl', 'agrunt01.mdl']
+  valve_hd\sound\hgrunt: 2 files, e.g. ['gr_mgun1.wav', 'gr_mgun2.wav']
+  valve_hd\sound\weapons: 6 files, e.g. ['dbarrel1.wav', 'hks1.wav', 'hks2.wav', 'hks3.wav']
+  valve_hd\sprites: 3 files, e.g. ['640hud1.spr', '640hud4.spr', 'muzzleflash1.spr']
+== BSP versions == {30: 125}
+== WADs referenced by maps (count of maps) ==
+  halflife.wad         118
+  decals.wad           114
+  xeno.wad             109
+  liquids.wad          89
+  sample.wad           19
+  hldemo.wad           3
+  custom.wad           1
+== campaign from c0a0: 96 maps, 154.3 MB ==
+  c0a0 c0a0a c0a0b c0a0c c0a0d c0a0e c1a0 c1a0d c1a0a c1a0b c1a0c c1a0e c1a1 c1a1a c1a1f c1a1b c1a1c c1a1d c1a2 c1a2a c1a2d c1a2b c1a2c c1a3 c1a3c c1a3d c1a4 c1a3b c1a3a c1a4k c1a4b c1a4d c1a4f c1a4i c1a4e c1a4g c1a4j c2a1 c2a1b c2a2 c2a1a c2a2a c2a2b1 c2a2b2 c2a2c c2a2d c2a2e c2a2f c2a2g c2a2h c2a3 c2a3a c2a3b c2a3c c2a3d c2a3e c2a4 c2a4a c2a4b c2a4c c2a4d c2a4e c2a4f c2a4g c2a5 c2a5w c2a5x c2a5a c2a5b c2a5c c2a5d c2a5e c2a5f c2a5g c3a1 c3a1a c3a1b c3a2e c3a2 c3a2a c3a2b c3a2c c3a2d c3a2f c4a1 c4a2 c4a2a c4a2b c4a1a c4a1b c4a1c c4a1d c4a1e c4a1f c4a3 c5a1
+== training from t0a0: 7 maps == t0a0 t0a0a t0a0b1 t0a0b2 t0a0c t0a0b t0a0d
+== other maps (22) ==
+  boot_camp      2.7 MB  '' exits=[]
+  bounce         1.4 MB  'Black Mesa Inbound' exits=[]
+  contamination   4.1 MB  '' exits=[]
+  crossfire      1.2 MB  'desert' exits=[]
+  datacore       1.2 MB  'Communications Center' exits=[]
+  disposal       4.6 MB  '' exits=[]
+  doublecross    1.6 MB  'Crossfire2' exits=[]
+  frenzy         0.7 MB  '' exits=[]
+  gasworks       1.0 MB  '' exits=[]
+  hldemo1        2.4 MB  'UPLINK' exits=['hldemo2']
+  hldemo2        3.2 MB  'UPLINK' exits=['hldemo1', 'hldemo2', 'hldemo3']
+  hldemo3        2.4 MB  'UPLINK' exits=['hldemo2']
+  lambda_bunker   1.4 MB  'Lamda Bunker' exits=['c3a1b']
+  pool_party     4.4 MB  '' exits=[]
+  rapidcore      1.4 MB  '' exits=[]
+  rocket_frenzy   9.1 MB  '' exits=[]
+  rustmill       3.8 MB  '' exits=[]
+  snark_pit      0.8 MB  '' exits=[]
+  stalkyard      0.7 MB  'warez' exits=[]
+  subtransit     1.6 MB  '' exits=[]
+  undertow       1.0 MB  '' exits=[]
+  xen_dm         0.7 MB  '' exits=[]
+== largest maps == [('rocket_frenzy', 9.1), ('disposal', 4.6), ('pool_party', 4.4), ('contamination', 4.1), ('t0a0b', 3.8)]
+== WAD files ==
+  cached.wad       WAD3 entries=2 types={66: 2}
+  decals.wad       WAD3 entries=222 types={67: 222}
+  fonts.wad        WAD3 entries=3 types={70: 3}
+  gfx.wad          WAD3 entries=7 types={66: 5, 70: 2}
+  halflife.wad     WAD3 entries=3116 types={67: 3116}
+  liquids.wad      WAD3 entries=32 types={67: 32}
+  spraypaint.wad   WAD3 entries=14 types={67: 14}
+  xeno.wad         WAD3 entries=264 types={67: 264}
+== MDL magic/version == {(b'IDST', 10): 295, (b'IDSQ', 10): 27, (b'IDST', 9): 1}
+== SPR magic/version == {(b'IDSP', 2): 384}
+== WAV (format tag, channels, rate, bits) ==
+  (1, 1, 11025, 8): 2355
+  (1, 1, 22050, 8): 175
+  (1, 2, 22050, 16): 7
+  (1, 1, 22050, 16): 3
+  (1, 1, 44100, 8): 2
+== liblist.gam ==
+// Valve Game Info file
+//  These are key/value pairs.  Certain mods will use different settings.
+//
+game "Half-Life"
+startmap "c0a0"
+trainmap "t0a0"
+mpentity "info_player_deathmatch"
+gamedll "dlls\hl.dll"
+gamedll_linux "dlls/hl.so"
+gamedll_osx "dlls/hl.dylib"
+secure "1"
+type "singleplayer_only"
+animated_title "1"
+hd_background "1"
+== default.cfg ==
+//
+// load keybindings
+//
+// commands with a leading + will also be called 
+// for key up events with the + changed to a -
+//
+
+unbindall
+
+//
+// character controls
+//
+bind	ALT			+strafe
+
+bind	,			+moveleft
+bind	.			+moveright
+bind	PGUP			+lookup
+bind	PGDN			+lookdown
+bind	END			centerview
+bind	a			+moveleft
+bind	d			+moveright
+bind	r			+reload
+bind   v          +moveup
+bind	c			+movedown
+bind   "'"        +moveup
+bind  "/"          +movedown
+bind	SHIFT			+speed
+bind	CTRL			+duck
+
+bind	UPARROW		+forward
+bind	w			+forward
+
+bind	DOWNARROW		+back
+bind	s			+back
+
+bind	LEFTARROW		+left
+bind	RIGHTARROW		+right
+
+bind	1 			slot1
+bind	2 			slot2
+binD	3 			slot3
+bind	4 			slot4
+bind	5 			slot5
+
+//
+// objects, weapons
+//
+bind	f			"impulse 100"
+bind	[			invprev
+bind	]			invnext
+bind	q			lastinv
+
+bind	SPACE			+jump 
+bind	ENTER			+ATTACK
+
+bind	TAB		+use
+
+//
+// mouse options
+//
+
+bind	\				+attack2
+
+//
+// mouse buttons
+//
+
+bind	MOUSE1		+attack
+bind	MOUSE2		+attack2
+bind  MWHEELDOWN 		invnext
+bind  MWHEELUP 		invprev
+
+// zoom
+alias zoom_in "sensitivity 2;fov 90;wait;fov 70;wait;fov 50;wait;fov 30;wait;fov 10;wait;fov 5;bind F11 zoom_out"
+alias zoom_out "sensitivity 4;fov 5;wait;fov 10;wait;fov 30;wait;fov 50;wait;fov 70;wait;fov 90;bind F11 zoom_in; sensitivity 3"
+bind F11 zoom_in
+
+// Function keys
+bind   F5         "snapshot"
+bind	F6			"echo Quicksaving...; wait; save quick"
+bind	F7			"echo Quickloading...; wait; load quick"
+bind	F10			"quit"
+
+//
+// client environment commands
+//
+bind	PAUSE				"pause"
+bind 	ESCAPE 			"cancelselect"
+bind	~				"toggleconsole"
+bind	`				"toggleconsole"
+
+bind	t				"messagemode"
+
+bind	+				"sizeup"
+bind	=				"sizeup"
+bind	-				"sizedown"
+
+bind	INS				+klook
+
+
+//
+// default cvars
+//
+
+viewsize		100
+volume 			0.7
+sensitivity		3
++mlook
+_windowed_mouse		1
+== media/StartupVids.txt ==
+media/valve.webm
+== game.cfg ==
+// This config is executed whenever a single player game or multiplayer server is launched (before server.cfg or listenserver.cfg).
+== autoexec.cfg ==
+exec violence.cfg
+exec controller.cfg
+== dlls / cl_dlls ==
+  dlls/Director.dll  44896
+  dlls/director.dylib  99160
+  dlls/director.so  232286
+  dlls/hl.dll  976224
+  dlls/hl.dylib  1551372
+  dlls/hl.so  7610742
+  cl_dlls/GameUI.dll  850784
+  cl_dlls/client.dll  643424
+  cl_dlls/client.dylib  892060
+  cl_dlls/client.so  4378257
+  cl_dlls/particleman.dll  27136
+== resource/ top == ['70_loc_english.vdf', 'BackgroundLayout.txt', 'BackgroundLoadingLayout.txt', 'CDKeyEntryDialog.res', 'ChangeGameDialog.res', 'ClientScheme.res', 'ContentControlDialog.res', 'CreateMultiplayerGameGameplayPage.res', 'CreateMultiplayerGameServerPage.res', 'DemoEditDialog.res', 'DemoEventsDialog.res', 'DemoPlayerDialog.res', 'DemoPlayerFileDialog.res', 'DialogOptionsIngame.res', 'GameMenu.res', 'HD_BackgroundLayout.txt', 'HD_BackgroundLoadingLayout.txt', 'LoadGameDialog.res', 'LoadingDialog.res', 'LoadingDialogConnectionLost.res', 'LoadingDialogDualProgress.res', 'LoadingDialogDualProgressVAC.res', 'LoadingDialogError.res', 'LoadingDialogErrorLoggedInElsewhere.res', 'LoadingDialogErrorNoSteamConnection.res', 'LoadingDialogErrorVACBanned.res', 'LoadingDialogNoBanner.res', 'LoadingDialogNoBannerSingle.res', 'LoadingDialogVAC.res', 'MultiplayerAdvancedDialog.res', 'MultiplayerAdvancedPage.res', 'NewGameDialog.res', 'OptionsSubAdvanced.res', 'OptionsSubAudio.res', 'OptionsSubKeyboard.res', 'OptionsSubMouse.res', 'OptionsSubMultiplayer.res', 'OptionsSubVideo.res', 'OptionsSubVoice.res', 'PlayerListDialog.res']

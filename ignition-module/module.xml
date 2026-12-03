@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modules>
+    <module>
+        <id>com.halflife.perspective</id>
+        <name>Ignition Half-Life (Perspective)</name>
+        <description>Half-Life in the browser, served and kept by the Ignition gateway</description>
+        <vendor>Mike Dillmann (DivCurl)</vendor>
+        <vendorName>Mike Dillmann (DivCurl)</vendorName>
+        <version>1.1.1.2026120300</version>
+        <requiredIgnitionVersion>8.3.0</requiredIgnitionVersion>
+
+        <requiredFrameworkVersion>8</requiredFrameworkVersion>
+
+        <!-- One jar: the gateway code, the pack manifest, the browser client (the engine and
+             menu as WebAssembly, served to the browsers) and the multiplayer server (the same
+             engine built for WASI, run on the gateway by Chicory). The game code isn't in it:
+             it's installed apart, in user-lib/halflife/gamecode/. -->
+        <jar scope="G">gateway.jar</jar>
+
+        <hook scope="G">com.halflife.gateway.GatewayHook</hook>
+    </module>
+</modules>

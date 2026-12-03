@@ -1,0 +1,27 @@
+# The HUD's text at 1920x1080 with hud_scale 960 against 0: the tram ride's opening credits
+# (game_text), and a match's chat input line, against the test gateway:
+#   java spike/browser-client/tools/Showcase.java CHROME spike/browser-client/hud-scale-text.txt \
+#     media/mockups/hud-scale spike/browser-client/runs/showcase-profile
+size 1920 1115
+
+page http://127.0.0.1:18091/system/halflife/
+start c0a0 2
+waitload
+sleep 9000
+shot credits-2.png page
+sleep 5000
+shot credits-3.png page
+cmd hud_scale 0
+sleep 300
+shot credits-3-0.png page
+
+page http://127.0.0.1:18091/system/halflife/
+host crossfire Freeman
+waitload
+sleep 2000
+cmd messagemode
+sleep 500
+shot chat-input-960.png page
+cmd hud_scale 0
+sleep 300
+shot chat-input-0.png page

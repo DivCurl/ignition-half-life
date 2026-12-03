@@ -1,0 +1,20 @@
+diff --git a/scripts/waifulib/xcompile.py b/scripts/waifulib/xcompile.py
+index ef2d9bf1..dcfa05f6 100644
+--- a/scripts/waifulib/xcompile.py
++++ b/scripts/waifulib/xcompile.py
+@@ -751,11 +751,10 @@ def configure(conf):
+ 		# Emscripten compiler is just wrapper to clang
+ 		# But we need to setup platform modifiers, they all are contained inside c_emscripten.py for now
+ 		# In future, that could be upstreamed to waf itself and this wouldn't be needed
+-		conf.environ['CC'] = 'emcc'
+-		conf.environ['CXX'] = 'em++'
+-		conf.environ['AR'] = 'emar'
+-		conf.environ['STRIP'] = 'emstrip'
+-		conf.environ['OBJCOPY'] = 'llvm-objcopy'
++		# (ignition-half-life: keep tools already given in the environment, e.g. full paths to
++		# emcc.exe on Windows hosts, where waf can't run the extensionless names)
++		for var, tool in (('CC', 'emcc'), ('CXX', 'em++'), ('AR', 'emar'), ('STRIP', 'emstrip'), ('OBJCOPY', 'llvm-objcopy')):
++			conf.environ.setdefault(var, tool)
+ 		conf.load('c_emscripten')
+ 
+ 	conf.env.MAGX = conf.options.MAGX

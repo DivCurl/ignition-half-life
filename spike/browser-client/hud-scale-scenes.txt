@@ -1,0 +1,51 @@
+# The HUD's size at 1920x1080: each shot with hud_scale 0 (the engine's default, the HUD at its
+# 640-wide sprites' own pixel size) and 960 (the play page's setting since 1.0.0), against the test
+# gateway:
+#   java spike/browser-client/tools/Showcase.java CHROME spike/browser-client/hud-scale-scenes.txt \
+#     media/mockups/hud-scale spike/browser-client/runs/showcase-profile
+size 1920 1115
+
+# A chapter's title, the HUD and the weapon menu
+page http://127.0.0.1:18091/system/halflife/
+start c1a0c 2
+waitload
+cheats
+cmd impulse 101
+sleep 1200
+cmd hud_scale 0
+sleep 300
+shot title-0.png page
+cmd hud_scale 960
+sleep 300
+shot title-960.png page
+cmd slot2
+sleep 300
+cmd hud_scale 0
+sleep 300
+shot weapons-0.png page
+cmd hud_scale 960
+sleep 300
+shot weapons-960.png page
+
+# A match: chat, a kill notice and the scoreboard
+page http://127.0.0.1:18091/system/halflife/
+host crossfire Freeman
+waitload
+sleep 2000
+cmd say Hello from the control room
+sleep 300
+cmd kill
+sleep 900
+cmd hud_scale 0
+sleep 300
+shot match-0.png page
+cmd hud_scale 960
+sleep 300
+shot match-960.png page
+cmd +showscores
+sleep 400
+shot scores-960.png page
+cmd hud_scale 0
+sleep 300
+shot scores-0.png page
+cmd -showscores

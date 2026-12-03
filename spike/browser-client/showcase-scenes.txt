@@ -1,0 +1,120 @@
+# The README's screenshots and gameplay clip (spike/browser-client/tools/Showcase.java):
+#   java spike/browser-client/tools/Showcase.java CHROME spike/browser-client/showcase-scenes.txt \
+#     media/showcase spike/browser-client/runs/showcase-profile
+# Against the test gateway (halflife-test, 18091) with the game data imported.
+size 1920 1115
+
+# The start page
+page http://127.0.0.1:18091/system/halflife/
+sleep 2000
+shot start-page.png page
+
+# The tram ride: the robot over the acid pit, about 4 minutes in (the ride runs on rails, so
+# the time is the same each run; shots a moment apart, keep the best as tram-ride.png)
+page http://127.0.0.1:18091/system/halflife/
+start c0a0 2
+waitload
+sleep 253000
+shot robot-1.png page
+sleep 450
+shot robot-2.png page
+sleep 450
+shot robot-3.png page
+sleep 450
+shot robot-4.png page
+
+# Unforeseen Consequences: a zombie in the lab corridor after the accident, a dead guard by the door
+page http://127.0.0.1:18091/system/halflife/
+start c1a1 2
+waitload
+cheats
+cmd god; notarget; impulse 101
+sleep 3000
+cmd weapon_crowbar
+at 450 2090 756 186 4
+sleep 1200
+shot unforeseen-consequences.png page
+
+# Black Mesa: Anomalous Materials, a scientist ahead
+start c1a0 2
+waitload
+sleep 5000
+shot black-mesa.png page
+rec start
+sleep 1500
+hold w 3500
+sleep 500
+rec stop clip-black-mesa.webm
+
+# A fight in Questionable Ethics: the map's own houndeyes, and two more
+page http://127.0.0.1:18091/system/halflife/
+start c2a4d 2
+waitload
+cheats
+cmd god; impulse 101
+sleep 5000
+cmd weapon_9mmAR
+sleep 1500
+ahead monster_houndeye 380 -70
+ahead monster_houndeye 420 90
+rec start
+sleep 1800
+cmd +attack
+sleep 1600
+cmd -attack
+shot fight.png page
+turn 15 400
+cmd +attack
+sleep 1400
+cmd -attack
+sleep 600
+cmd +attack2
+sleep 300
+cmd -attack2
+sleep 2600
+rec stop clip-fight.webm
+
+# Xen: the floating islands
+page http://127.0.0.1:18091/system/halflife/
+start c4a1 2
+waitload
+cheats
+cmd god; notarget; impulse 101
+sleep 5000
+cmd weapon_9mmAR
+sleep 1000
+shot xen.png page
+rec start
+sleep 800
+turn -120 6000
+sleep 600
+rec stop clip-xen.webm
+
+# Gonarch's Lair
+page http://127.0.0.1:18091/system/halflife/
+start c4a2 2
+waitload
+cheats
+cmd god; notarget; impulse 101
+sleep 5000
+cmd weapon_shotgun
+sleep 1000
+shot gonarch.png page
+
+# A deathmatch on the gateway: crossfire
+page http://127.0.0.1:18091/system/halflife/
+host crossfire Freeman
+waitload
+cmd impulse 101
+sleep 2000
+shot deathmatch.png page
+rec start
+sleep 600
+hold w 2200
+turn 70 900
+hold w 1800
+sleep 400
+rec stop clip-deathmatch.webm
+
+# The clip
+cut half-life-in-ignition.webm clip-black-mesa.webm=Black Mesa, in the browser; clip-fight.webm=Questionable Ethics; clip-xen.webm=Xen; clip-deathmatch.webm=Deathmatch, the server on the gateway
