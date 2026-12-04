@@ -3,7 +3,7 @@
 # GNU General Public License v3 or later, with an additional permission for the Half-Life SDK's game libraries; see LICENSE and LICENSE-EXCEPTION.
 #
 # The demo's walk-through, headless, in a two-player deathmatch: four Chromes at once. The left one
-# is the presenter's Perspective window (GameDemo/overview at half a 1920x1080 screen), the right one
+# is the presenter's Perspective window (HalfLifeShowcase/overview at half a 1920x1080 screen), the right one
 # the presenter's game (the start page, then the demo match); a third is a second player in the
 # match, for the presenter to fight; a fourth takes the dashboard at 1920x1080. At each step of the
 # demo script (docs/deployment.md, "The demo") the two windows are captured and SideBySide.java puts
@@ -44,7 +44,7 @@ PLANT="eval:(()=>{const t=document.body.innerText;const g=k=>{const i=t.indexOf(
 SHOOT="eval:(()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));(async()=>{hl.cmd('weapon_9mmhandgun');for(let i=0;i<5;i++){hl.cmd('ent_fire 2 movehere');await w(200);hl.cmd('+attack');await w(2400);hl.cmd('-attack')}})();return 'shooting'})()"
 
 # Left: the Perspective session at half the screen (its compact layout)
-HL_WINDOW=960,1080 java "$CHECK" "$CHROME" "$BASE/data/perspective/client/GameDemo/overview" "$(w "$OUT/left")" \
+HL_WINDOW=960,1080 java "$CHECK" "$CHROME" "$BASE/data/perspective/client/HalfLifeShowcase/overview" "$(w "$OUT/left")" \
     wait:12 shot:s01 "$PLANT" \
     wait:56 shot:s02 "$PLANT" \
     wait:37 shot:s03 "$PLANT" \
@@ -73,7 +73,7 @@ HL_WINDOW=960,1080 java "$CHECK" "$CHROME" "$BASE/system/halflife/" "$(w "$OUT/r
 RIGHT=$!
 
 # The dashboard at 1920x1080: running, firing (the High alarm), man down, the manual trip
-HL_WINDOW=1920,1080 java "$CHECK" "$CHROME" "$BASE/data/perspective/client/GameDemo/overview" "$(w "$OUT/wide")" \
+HL_WINDOW=1920,1080 java "$CHECK" "$CHROME" "$BASE/data/perspective/client/HalfLifeShowcase/overview" "$(w "$OUT/wide")" \
     wait:68 shot:running wait:37 shot:firing wait:17 shot:man-down wait:45 shot:trip \
     > "$OUT/wide.log" 2>&1 &
 WIDE=$!

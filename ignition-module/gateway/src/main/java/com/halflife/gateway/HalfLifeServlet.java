@@ -877,6 +877,9 @@ public class HalfLifeServlet extends HttpServlet {
             j.append(",\"tags\":{\"available\":").append(t != null).append(",\"provider\":").append(Json.string(GameTags.PROVIDER))
              .append(",\"enabled\":").append(t != null && t.enabled()).append(",\"names\":").append(t != null && t.names())
              .append(",\"exists\":").append(t != null && t.providerExists()).append('}');
+            if (GatewayHook.extension() != null) {   // the showcase build: its showcase mode in Admin Settings
+                j.append(",\"demo\":true");
+            }
         }
         resp.setHeader("Cache-Control", "no-store");
         json(resp, 200, j.append('}').toString());

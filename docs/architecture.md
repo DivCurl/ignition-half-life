@@ -462,7 +462,7 @@ and `ign_say` puts a line in every player's chat area (the engine's `say` reache
 only their consoles). Only the server's console runs them; clients can't. They're in every build of
 the game code; only the demo build calls them.
 
-**The Perspective project** (`demo/project/GameDemo`, written by `demo/make-project.py`) is stock
+**The Perspective project** (`demo/project/HalfLifeShowcase`, written by `demo/make-project.py`) is stock
 Perspective: flex, coordinate and breakpoint containers, labels, simple gauges, sparklines, a time
 series chart (TIC-101's band a stacked area), P&ID symbols, a cylindrical tank, drawings (the fans, the compass and the radar),
 alarm status tables, buttons and a text field. Every tag binding is indirect through the session

@@ -44,7 +44,7 @@ print(next(m['id'] for m in d.get('matches', []) if m.get('host') == 'Demo'))")
 echo "demo match $ID"
 NOTNOW="document.querySelectorAll('#adminBox .d-link').forEach(b=>b.click());window.open=()=>null"
 JOIN() { echo "eval:$NOTNOW;document.getElementById('nameAsk').value='$1';document.getElementById('nameOk').click();'joined as $1'"; }
-PAGE="$BASE/data/perspective/client/GameDemo/overview"
+PAGE="$BASE/data/perspective/client/HalfLifeShowcase/overview"
 JS="$(tr '\n' ' ' < "$ROOT/spike/demo/loop-walk.js")"
 # Waits (up to 300 s) until the state route's answer satisfies the condition (m: the mirror, a: the alarm)
 waitfor() { echo "eval:new Promise(r=>{const t0=Date.now();const f=()=>fetch('/system/halflife/demo/state',{cache:'no-store'}).then(x=>x.json()).then(d=>{const m=d.mirror,a=d.alarm;if($1)r('after '+(Date.now()-t0)+' ms: PV '+m.pv+' SP '+m.sp+' OUT '+m.out+' PID '+m.pid+' windup '+m.windup+' IAE '+m.iae+'/'+m.iaePid+' tol '+m.inTol+'/'+m.inTolPid+' wz3 '+m.windupZ3+' line '+m.line+' alarm '+(a.displayPath||'-'));else if(Date.now()-t0>300000)r('timed out');else setTimeout(f,200)}).catch(()=>setTimeout(f,200));f()})"; }

@@ -35,7 +35,7 @@ HL_WINDOW=960,1080 java "$CHECK" "$CHROME" "$BASE/system/halflife/" "$(w "$OUT/g
     wait:25 "eval:$JS" "eval:L.start()" wait:60 "eval:L.stop()" wait:90 "eval:L.log()" \
     > "$OUT/game.log" 2>&1 &
 GAME=$!
-HL_WINDOW=1920,1080 java "$CHECK" "$CHROME" "$BASE/data/perspective/client/GameDemo/overview" "$(w "$OUT/wide")" \
+HL_WINDOW=1920,1080 java "$CHECK" "$CHROME" "$BASE/data/perspective/client/HalfLifeShowcase/overview" "$(w "$OUT/wide")" \
     wait:90 shot:before "eval:${CLICK}('Restart Map')" wait:2 "$TOAST" wait:4 shot:restart1 "$TOAST" \
     wait:34 "eval:${CLICK}('Restart Map')" wait:2 "$TOAST" wait:4 shot:restart2 "$TOAST" wait:20 shot:after "$TOAST" \
     > "$OUT/wide.log" 2>&1 &

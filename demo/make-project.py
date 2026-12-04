@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Mike Dillmann (DivCurl)
 # GNU General Public License v3 or later, with an additional permission for the Half-Life SDK's game libraries; see LICENSE and LICENSE-EXCEPTION.
 #
-# Writes the demo's Perspective project, GameDemo, as Ignition 8.3 file-based project resources in
-# demo/project/GameDemo/ (setup-ignition-container --demo copies it to the gateway's data/projects/).
+# Writes the demo's Perspective project, HalfLifeShowcase, as Ignition 8.3 file-based project resources in
+# demo/project/HalfLifeShowcase/ (setup-ignition-container --demo copies it to the gateway's data/projects/).
 # Everything in the project is stock Perspective: views of flex and coordinate containers, labels,
 # gauges, sparklines, a time series chart, symbols, drawings, alarm status tables, buttons, a text
 # field, a table; two gateway tag change scripts (the frag and Man Down toasts) and one popup view.
@@ -20,13 +20,13 @@
 #
 # Tag bindings are indirect through the session's custom property gameProvider ("GameHalfLife").
 #
-#   python demo/make-project.py            (writes demo/project/GameDemo, replacing what's there)
+#   python demo/make-project.py            (writes demo/project/HalfLifeShowcase, replacing what's there)
 import json
 import os
 import shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(ROOT, "project", "GameDemo")
+OUT = os.path.join(ROOT, "project", "HalfLifeShowcase")
 PROVIDER = "GameHalfLife"
 
 # ---------------------------------------------------------------- the palette
@@ -1104,7 +1104,7 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     with open(os.path.join(OUT, "project.json"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps({"title": "GameDemo", "description": "Ignition Half-Life demo: a plant run by a deathmatch, and the game run from Perspective.",
+        f.write(json.dumps({"title": "HalfLifeShowcase", "description": "Ignition Half-Life demo: a plant run by a deathmatch, and the game run from Perspective.",
                             "parent": "", "enabled": True, "inheritable": False}, indent=2) + "\n")
     _names.clear()
     vw("Demo/Overview", overview_view())
@@ -1142,7 +1142,7 @@ def main():
         "\t\treturn\n"
         "\tlast = system.tag.readBlocking([\"[" + PROVIDER + "]Totals/LastEvent\"])[0].value\n"
         "\tpayload = {\"title\": \"FRAG\", \"text\": u\"Kill %s: %s\" % (newValue.value, last)}\n"
-        "\tfor s in system.perspective.getSessionInfo(projectFilter=\"GameDemo\"):\n"
+        "\tfor s in system.perspective.getSessionInfo(projectFilter=\"HalfLifeShowcase\"):\n"
         "\t\tsystem.perspective.sendMessage(\"gameToast\", payload, scope=\"session\", sessionId=s.id)\n"))
     tag_change("manDownToast", "DemoPlant/Line/ManDown", (
         "def onTagChange(initialChange, newValue, previousValue, event, executionCount):\n"
@@ -1151,7 +1151,7 @@ def main():
         "\t\treturn\n"
         "\tcause = system.tag.readBlocking([\"[" + PROVIDER + "]DemoPlant/Line/DownCause\"])[0].value or \"Man down\"\n"
         "\tpayload = {\"id\": \"manDownToast\", \"bottom\": 112, \"title\": \"MAN DOWN\", \"text\": u\"Line tripped: %s\" % cause}\n"
-        "\tfor s in system.perspective.getSessionInfo(projectFilter=\"GameDemo\"):\n"
+        "\tfor s in system.perspective.getSessionInfo(projectFilter=\"HalfLifeShowcase\"):\n"
         "\t\tsystem.perspective.sendMessage(\"gameToast\", payload, scope=\"session\", sessionId=s.id)\n"))
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print("wrote %s (%d files)" % (OUT, n))

@@ -4,5 +4,5 @@ def onTagChange(initialChange, newValue, previousValue, event, executionCount):
 		return
 	last = system.tag.readBlocking(["[GameHalfLife]Totals/LastEvent"])[0].value
 	payload = {"title": "FRAG", "text": u"Kill %s: %s" % (newValue.value, last)}
-	for s in system.perspective.getSessionInfo(projectFilter="GameDemo"):
+	for s in system.perspective.getSessionInfo(projectFilter="HalfLifeShowcase"):
 		system.perspective.sendMessage("gameToast", payload, scope="session", sessionId=s.id)

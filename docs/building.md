@@ -228,7 +228,7 @@ makes sure of it: the packaging scripts fail when a release jar holds any class 
 `src/demo`, or a demo jar lacks one. The showcase module keeps the release's module id, so
 installing one replaces the other, and is named "Ignition Half-Life Showcase".
 
-The demo's Perspective project is files in `demo/project/GameDemo/`, written by
+The demo's Perspective project is files in `demo/project/HalfLifeShowcase/`, written by
 `python demo/make-project.py` (views, page config, session properties, a stylesheet, one gateway
 tag change script, in Ignition 8.3's file-based project format). Edit the generator, not its
 output, and run it again; `setup-ignition-container --demo` copies the folder onto the gateway.

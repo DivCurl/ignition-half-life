@@ -184,6 +184,7 @@
       ]),
 
       tagsSection(s.tags),
+      s.demo ? demoSection() : null,
 
       el('div', { 'class': 'd-section', text: 'Reverse Proxy' }),
       field('Trusted Proxies', input('sProxies', 'text', { placeholder: 'None', value: s.proxies || '' })),
@@ -214,6 +215,26 @@
 
   // Game events as tags: the matches' kills, suicides and frag limits in a tag provider of the
   // module's own, for a project's alarms and scripts. Off by default; saved with Save Changes.
+  // The showcase build's showcase mode (only that build has it): Auto, On or Off, saved at once
+  function demoSection() {
+    var sel = el('select', { id: 'sDemoMode' }, [
+      el('option', { value: 'auto', text: 'Auto' }),
+      el('option', { value: 'on', text: 'On' }), el('option', { value: 'off', text: 'Off' })]);
+    var hint = el('div', { 'class': 'd-hint', id: 'sDemoHint', text: 'Loading...' });
+    function show(j) {
+      sel.value = j.mode;
+      var why = j.reason ? ': ' + j.reason.replace(/\.$/, '') + '.' : '.';
+      hint.textContent = 'Showcase mode is ' + (j.on ? 'on' : 'off') + why
+        + ' On, the plant runs and a showcase match stays up. Auto turns it on only on a gateway with nothing but the showcase.';
+    }
+    fetch('/system/halflife/demo/mode', { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.json(); }).then(show).catch(function () { hint.textContent = 'Unknown.'; });
+    sel.addEventListener('change', function () {
+      post('../demo/mode', { mode: sel.value }).then(show).catch(function (e) { hint.textContent = e.message; });
+    });
+    return el('div', {}, [el('div', { 'class': 'd-section', text: 'Showcase Mode' }), field('Showcase Mode', sel), hint]);
+  }
+
   function tagsSection(t) {
     if (!t) return null;
     var head = el('div', { 'class': 'd-section', text: 'Game Events as Tags' });

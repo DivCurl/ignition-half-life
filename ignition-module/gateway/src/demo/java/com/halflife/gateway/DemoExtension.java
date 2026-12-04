@@ -66,14 +66,14 @@ import java.util.concurrent.TimeUnit;
  * gives the play page its script (the plant mirror with TIC-101's bar, the alarm banner and pulse).
  * <p>
  * <b>The guard.</b> Demo mode starts on only on a gateway that looks like a demo gateway: no
- * project but the demo's own (GameDemo) and no tag provider but default, System and this module's.
+ * project but the demo's own (HalfLifeShowcase) and no tag provider but default, System and this module's.
  * Otherwise it stays off and says why; the admin can turn it on (POST demo/mode). The setting is
  * kept in user-lib/halflife/demo.properties.
  */
 final class DemoExtension implements Extension {
 
     private static final Logger logger = LoggerFactory.getLogger("HalfLife.Demo");
-    static final String PROJECT = "GameDemo";
+    static final String PROJECT = "HalfLifeShowcase";
     static final String DEMO_HOST = "Demo";
     static final Set<String> OWN_PROVIDERS = Set.of("default", "System", GameTags.PROVIDER);
 

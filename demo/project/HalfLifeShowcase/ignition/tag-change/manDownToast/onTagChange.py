@@ -4,5 +4,5 @@ def onTagChange(initialChange, newValue, previousValue, event, executionCount):
 		return
 	cause = system.tag.readBlocking(["[GameHalfLife]DemoPlant/Line/DownCause"])[0].value or "Man down"
 	payload = {"id": "manDownToast", "bottom": 112, "title": "MAN DOWN", "text": u"Line tripped: %s" % cause}
-	for s in system.perspective.getSessionInfo(projectFilter="GameDemo"):
+	for s in system.perspective.getSessionInfo(projectFilter="HalfLifeShowcase"):
 		system.perspective.sendMessage("gameToast", payload, scope="session", sessionId=s.id)

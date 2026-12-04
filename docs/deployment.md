@@ -374,13 +374,13 @@ module id, so installing one replaces the other. `-All` builds every module ther
 [Building](building.md#the-demo-build) has the details.
 
 **Running it.** `scripts/setup-ignition-container.sh demo-gw --demo` (or `.ps1 -Demo`) makes a
-Docker gateway with the demo module and the demo's Perspective project (`demo/project/GameDemo`,
+Docker gateway with the demo module and the demo's Perspective project (`demo/project/HalfLifeShowcase`,
 copied in before the gateway's first start), waits for the demo deathmatch, and prints the two
 pages to open:
 
 | Window | Page |
 |---|---|
-| Left | `http://<gateway>:8088/data/perspective/client/GameDemo/overview`: the dashboard (a wide layout from 1200 px, a compact one below, for half a 1920x1080 screen) |
+| Left | `http://<gateway>:8088/data/perspective/client/HalfLifeShowcase/overview`: the dashboard (a wide layout from 1200 px, a compact one below, for half a 1920x1080 screen) |
 | Right | `http://<gateway>:8088/system/halflife`: the start page, where the demo deathmatch on crossfire is already running. Join it |
 
 Two windows side by side, not two tabs: a browser stops drawing a hidden tab, and the game with it.
@@ -415,7 +415,7 @@ notification pipelines. With nobody playing, the plant idles. A frag limit or ti
 line until the next map.
 
 **Demo mode and its guard.** At its first start the demo module turns demo mode on only on a
-gateway that looks like a demo gateway: no project but `GameDemo` and no tag provider but
+gateway that looks like a demo gateway: no project but `HalfLifeShowcase` and no tag provider but
 `default`, `System` and `[GameHalfLife]`. Anywhere else it stays off (no plant, no demo match, every
 DemoLink command refused) and says why at `/system/halflife/demo/mode`. An admin logged in to Admin
 Settings can POST `mode=on`, `off` or `auto` there; the setting is kept in

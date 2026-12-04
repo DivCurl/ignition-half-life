@@ -43,7 +43,7 @@ HL_WINDOW=960,1080 java "$CHECK" "$CHROME" "$BASE/system/halflife/" "$(w "$OUT/p
 P1=$!
 
 # The dashboard: before, during and after the shots
-HL_WINDOW=1920,1080 java "$CHECK" "$CHROME" "$BASE/data/perspective/client/GameDemo/overview" "$(w "$OUT/wide")" \
+HL_WINDOW=1920,1080 java "$CHECK" "$CHROME" "$BASE/data/perspective/client/HalfLifeShowcase/overview" "$(w "$OUT/wide")" \
     wait:60 shot:before "$PLANT" wait:20 shot:windup "$PLANT" wait:20 shot:after "$PLANT" \
     > "$OUT/wide.log" 2>&1 &
 WIDE=$!
