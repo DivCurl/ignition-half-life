@@ -152,6 +152,7 @@ Upstream's Emscripten support had broken in several places since mid-2025.
 | `12-engine-server-limits.patch` | Xash3D FWGS | The game server only (`XASH_DEDICATED`): what a player's packets can make the server hold is bounded by what they carry. Each incoming fragment's buffer is its own size, not 64 KB (upstream, 16,000 small packets could take 1 GB of the match's memory); at most 64 wait per stream; nothing decompresses past 1 MB; file streams from a client that aren't a customization are refused rather than written to the server's disk; and at most 16 MB of files wait to go to one client (a download is held whole, and a client could ask again and again). The browser client is unchanged |
 | `13-engine-client-precache-hold.patch` | Xash3D FWGS | The browser client only (`XASH_EMSCRIPTEN`): before the client checks a match server's resource list, it hands the page the names of the files it doesn't have (`Module.hlResourcesReady`) and holds the list. The page fetches each from the gateway, out of the pack holding it (`NAME.pk3?entry=PATH`), rescans and runs `ignition_resources`, and the client goes on. So a joining page has the files a deathmatch precaches beyond its map's packs, and the server needn't send them. Single player (a local server) is unchanged |
 | `14-engine-log-safe-names.patch` | Xash3D FWGS | A player's name goes into the server's log lines (`"NAME<userid><authid><team>"`), which the gateway reads for stats and game events, and a client's userinfo is only checked for its own separators. So `SV_UserinfoChanged` replaces quotes, angle brackets and control characters in names (with `'`, `(`, `)` and `_`), and `SV_ExecuteClientCommand` cuts a client's command at its first line break: the tokenizer stopped there, but the raw arguments that `say` prints went on past it. Neither a name nor a chat message can make a line that reads as the server's own. Both builds carry it; only the match server's log is read |
+| `15-hlsdk-player-panel.patch` | hlsdk-portable | Two server console commands for the demo build's player panel ([Architecture](architecture.md#the-demo-build)): `ign_players` prints a line for the match and one per player, by userid (never a name): health, armor, frags, deaths, weapon, clip and reserve, position, view angles, ground speed, whether a reload runs. `ign_say` puts a line in every player's chat area. Only the server's own console can run them; the release build never does |
 
 ---
 
@@ -205,9 +206,33 @@ release notes.
 
 `-Target 2027` (`--target 2027` in bash) writes the package for Ignition 2027.x, and `-Target all`
 writes both in one run, asking for the signing password just once. `-All` / `--all` builds
-everything the port makes, which for now is those same two. `-Demo` / `--demo` is there for a demo
-build, but there's none yet, so it says so and stops. Each run ends with a short list of the files
-it wrote.
+everything the port makes: both targets, release and demo. `-Demo` / `--demo` writes the demo
+modules alone (below). Each run ends with a short list of the files it wrote.
+
+### The demo build
+
+The demo module ([Deployment](deployment.md#the-demo)) is the release plus a few classes and a
+script, built by a Maven profile into a folder of its own:
+
+```
+cd ignition-module
+mvn -o -Pdemo clean package   # gateway/target-demo/gateway.jar
+mvn -o clean package          # gateway/target/gateway.jar, the release, untouched by the demo
+```
+
+The profile adds `gateway/src/demo/java` (`DemoExtension`, `DemoFeatured`, `DemoDrive`,
+`DemoPlant`, `DemoLink`) and `gateway/src/demo/resources` (the play page's demo script) to what the
+release compiles. The release finds the demo by class name at start (`Extension.load()`), and a
+release jar has no such class, so nothing of the demo runs there. `scripts/lib/check-jar-demo.py`
+makes sure of it: the packaging scripts fail when a release jar holds any class or file from
+`src/demo`, or a demo jar lacks one. The showcase module keeps the release's module id, so
+installing one replaces the other, and is named "Ignition Half-Life Showcase".
+
+The demo's Perspective project is files in `demo/project/GameDemo/`, written by
+`python demo/make-project.py` (views, page config, session properties, a stylesheet, one gateway
+tag change script, in Ignition 8.3's file-based project format). Edit the generator, not its
+output, and run it again; `setup-ignition-container --demo` copies the folder onto the gateway.
+`spike/demo/walk.sh` walks the demo headless in a two-player deathmatch and captures each step.
 
 `scripts/lib/collect-licenses.py` refreshes the license texts in the module from the vendor trees,
 and the game code's in `gamecode/licenses/`; rerun it when a pinned version changes.

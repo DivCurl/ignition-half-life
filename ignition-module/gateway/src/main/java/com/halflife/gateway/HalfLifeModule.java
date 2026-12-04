@@ -261,6 +261,10 @@ public final class HalfLifeModule {
      */
     private static void gameLog(String line) {
         MatchEvents.accept(line);   // stats and the game event tags
+        Extension x = GatewayHook.extension();
+        if (x != null) {   // a build with an extension (the demo build's player panel)
+            x.consoleLine(line);
+        }
         // The gateway's own events only, at the start of the line: a player's chat reaches the
         // console too, and could otherwise read as one
         if (line.startsWith("game server") || MATCH_EVENT.matcher(line).lookingAt()) {

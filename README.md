@@ -58,6 +58,8 @@ Provided as-is. Please read the [Disclaimer](#disclaimer) before installing.
   there's nothing else to open.
 - **Stats and tags.** Signed-in players keep their match stats, and the admin can turn match events
   into Ignition tags for alarms and break-room screens.
+- **A demo build.** A separate module where a deathmatch runs a make-believe plant on a Perspective
+  dashboard, alarms and all ([The demo](docs/deployment.md#the-demo)). Not published.
 - **Light on the gateway.** Single player runs entirely in the browser; the gateway just serves
   files and keeps saves. A match with six players takes about a seventh of a core.
 - **The dashboard stays put.** Each game opens in a tab of its own, and the start page stays open.

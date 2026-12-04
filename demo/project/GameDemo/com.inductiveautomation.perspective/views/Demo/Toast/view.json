@@ -1,0 +1,144 @@
+{
+  "custom": {
+    "opened": null,
+    "expired": false
+  },
+  "params": {
+    "title": "",
+    "text": "",
+    "id": "gameToast"
+  },
+  "props": {
+    "defaultSize": {
+      "width": 420,
+      "height": 86
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden",
+        "backgroundColor": "#18222e",
+        "border": "1px solid #4a2617",
+        "borderLeft": "3px solid #d9541e",
+        "padding": "10px 14px",
+        "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+        "boxShadow": "0 4px 18px rgba(0, 0, 0, 0.55)"
+      }
+    },
+    "position": {
+      "basis": "auto",
+      "grow": 0,
+      "shrink": 1
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Title"
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "color": "#eba585",
+            "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+            "fontSize": "11px",
+            "whiteSpace": "nowrap",
+            "overflow": "hidden",
+            "textOverflow": "ellipsis",
+            "letterSpacing": "1.5px",
+            "fontWeight": "700"
+          }
+        },
+        "position": {
+          "basis": "auto",
+          "grow": 0,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "{view.params.title}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Text"
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "color": "#d7dbe0",
+            "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+            "fontSize": "15px",
+            "whiteSpace": "normal",
+            "overflow": "hidden",
+            "textOverflow": "ellipsis",
+            "marginTop": "2px",
+            "lineHeight": "19px"
+          }
+        },
+        "position": {
+          "basis": "auto",
+          "grow": 1,
+          "shrink": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "{view.params.text}"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "propConfig": {
+    "params.title": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.text": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "custom.opened": {
+      "binding": {
+        "type": "expr",
+        "config": {
+          "expression": "now(0)"
+        }
+      }
+    },
+    "custom.expired": {
+      "binding": {
+        "type": "expr",
+        "config": {
+          "expression": "secondsBetween({view.custom.opened}, now(1000)) >= 6"
+        }
+      },
+      "onChange": {
+        "enabled": null,
+        "script": "\tif currentValue is not None and currentValue.value:\n\t\ttry:\n\t\t\tsystem.perspective.closePopup(self.view.params.id)\n\t\texcept Exception:\n\t\t\tpass   # the page has gone meanwhile"
+      }
+    }
+  }
+}

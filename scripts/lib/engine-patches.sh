@@ -29,4 +29,5 @@ apply_engine_patches() {
   apply_patch "$FWGS" "$ROOT/engine/patches/13-engine-client-precache-hold.patch"
   apply_patch "$FWGS" "$ROOT/engine/patches/14-engine-log-safe-names.patch"
   apply_patch "$HLSDK" "$ROOT/engine/patches/04-hlsdk-emscripten-tools.patch"
+  apply_patch "$HLSDK" "$ROOT/engine/patches/15-hlsdk-player-panel.patch"
 }

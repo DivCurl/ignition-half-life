@@ -1,0 +1,9 @@
+{
+  "custom": {
+    "gameProvider": "GameHalfLife",
+    "game": "HalfLife"
+  },
+  "props": {
+    "theme": "dark"
+  }
+}

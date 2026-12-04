@@ -17,6 +17,7 @@ Statuses: **Done**, **In progress**, **Next**, **Planned**, **Idea**, **On hold*
 - [M6 — Release 1.1.0: HD models](#m6--release-110-hd-models)
 - [M7 — Match stats and game events as tags](#m7--match-stats-and-game-events-as-tags)
 - [M8 — Release 1.1.1: the game code on its own](#m8--release-111-the-game-code-on-its-own)
+- [Demo build](#demo-build)
 - [Later](#later)
 - [Decisions](#decisions)
 
@@ -35,6 +36,7 @@ Statuses: **Done**, **In progress**, **Next**, **Planned**, **Idea**, **On hold*
 | [M6 — Release 1.1.0: HD models](#m6--release-110-hd-models) | The High Definition models as a choice, two loose ends from 1.0.0, and a full loadout for single player | Done (2026-12-02) |
 | [M7 — Match stats and game events as tags](#m7--match-stats-and-game-events-as-tags) | Signed-in players keep their deathmatch numbers, and a plant's project can see the matches in its tags | Done (2026-12-02), in 1.1.0 |
 | [M8 — Release 1.1.1: the game code on its own](#m8--release-111-the-game-code-on-its-own) | Half-Life's game code leaves the module, and each admin builds it from the source | In progress |
+| [Demo build](#demo-build) | A separate module for showing Ignition and a deathmatch side by side: a plant driven by the game, a Perspective dashboard, buttons that reach back | Done (2026-12-02), on the `scada-showcase` branch |
 
 ---
 
@@ -175,6 +177,25 @@ module, are gone.
 
 ---
 
+## Demo build
+
+A demo, not a feature: the release module has none of it. The plant follows the featured player,
+and each device is named for what it measures, so you can watch the mimic and tell what they're
+doing.
+
+| Deliverable | Status | Notes |
+|---|---|---|
+| `-Demo` packaging and the release check | Done | `mvn -Pdemo`, then `package-halflife-modl -Demo`; the packaging fails if a release jar holds any demo code ([Building](building.md#the-demo-build)) |
+| A plant driven by the game | Done | Movement runs the Stride Pump and Cardio Fans, health is the Blood Bank, the magazine the Ammo Vat, each shot heats the Lead Smelter by its damage and damage taken the Windup Furnace, a death trips the line (Man Down). Real alarms, acknowledged in Perspective. No disclaimers on the screens: every device says what it measures |
+| Perspective to the game | Done | `DemoLink/` commands: the manual trip, a chat line, restart the map. One every 2 seconds, chat text filtered |
+| A loop the player closes | Done | TIC-101 on the Lead Smelter: the player's fire is the loop's output, a PID on a twin of the furnace is the score to beat (IAE and time in tolerance over 2 minutes), the setpoint moves from the dashboard, and a reload lights WINDUP |
+| Featured Player panel | Done | Health, suit, weapon, frags, the map and its time, and a compass and radar that turn with the player (patch 15) |
+| The game's side | Done | The plant mirror (TIC-101's bar, the line's state), the alarm banner and a slow, faint pulse on the play page |
+| The Perspective project | Done | Written by a script as files, installed by `setup-ignition-container --demo` |
+| The demo on an ordinary laptop | Planned | The whole script under the test bed's average profile, before the first real demo |
+
+---
+
 ## Later
 
 | Item | Status | Notes |
@@ -207,6 +228,8 @@ The calls that shaped the project, newest last.
 | 2026-12-02 | HD models as a per-browser Player bar setting, Models: HD or Original. HD by default, Original a choice the browser keeps (my play test still to confirm it). No admin switch: a gateway without `valve_hd` simply has no HD, and its players get Original. The 6.4 MB pack joins a first visit's download unless the player picks Original |
 | 2026-12-02 | 1.1.0 is the HD models plus the two 1.0.x items: a match page's files before it joins, and per-address limits. Match stats and game events as tags (M7) go out in it too, so one play test covers them all |
 | 2026-12-02 | Stats for signed-in players in matches: the one thing a match now keeps. K/D counts other players only, suicides apart; the leaderboard is opt-in per player. Single player keeps no stats |
+| 2026-12-02 | A demo build, on its own branch: a plant made up by the module in `[GameHalfLife]DemoPlant/` and run by the featured player's game, a Perspective project installed by the setup script, a deathmatch on crossfire as the demo's game |
+| 2026-12-02 | No disclaimers on the demo's screens: each plant device is named for what it measures (the Blood Bank is health, the Ammo Vat the magazine), and the guard keeps demo mode off real gateways |
 | 2026-12-02 | Game events as tags in a provider of the module's own, `[GameHalfLife]` ("Game" in the name so nobody mistakes it for plant data). Off by default, matches only, no player names unless the admin turns them on, Bad quality rather than deleted when off. Docs and an example tags JSON, no sample project |
 | 2026-12-02 | A full loadout option for single player in 1.1.0, off by default for every start, given again after dying on that level, never on a loaded save. Ammo topped up to the maximum. New Game and Anomalous Materials get it once the player is through the airlock, as wearing a suit there would shut them in |
 | 2026-12-03 | Half-Life's game code leaves the module, after Valve's statement that the Half-Life 1 SDK and the GPL'd Quake source aren't license-compatible. The module no longer ships the game code; it's a separate download, combined only where it runs (the admin's own gateway and its players' browsers), for personal, non-commercial use. The 1.0.0 and 1.1.0 downloads were withdrawn; 1.1.1 replaces them |

@@ -23,17 +23,26 @@ require_container() {
 # Host port the container publishes the gateway on (8088 inside), or empty.
 container_port() { docker port "$1" 8088/tcp 2>/dev/null | head -1 | sed 's/.*://'; }
 
-# Newest built module, or $1 if given; a -signed.modl when $2 is true.
+# Newest built module, or $1 if given; a -signed.modl when $2 is true; the showcase build's
+# (-showcase.modl) when $3 is true, else a release (never an older build's -demo.modl).
 find_modl() {
-    local modl="$1" signed="$2" pattern f
+    local modl="$1" signed="$2" demo="${3:-false}" pattern f
     if [ -n "$modl" ]; then
         [ -f "$modl" ] || die "not found: $modl"
         echo "$modl"
         return
     fi
+    if [ "$demo" = true ]; then
+        pattern='halflife-perspective-v*-showcase.modl'
+        [ "$signed" = true ] && pattern='halflife-perspective-v*-showcase-signed.modl'
+        f=$(ls -t "$ROOT"/ignition-module/build/$pattern 2>/dev/null | grep -v -- '-ign2027' | head -1 || true)
+        [ -n "$f" ] || die "no showcase module in ignition-module/build/ (mvn -Pdemo clean package, then package-halflife-modl --demo; see docs/building.md)"
+        echo "$f"
+        return
+    fi
     pattern='halflife-perspective-v*[0-9].modl'
     [ "$signed" = true ] && pattern='halflife-perspective-v*-signed.modl'
-    f=$(ls -t "$ROOT"/ignition-module/build/$pattern 2>/dev/null | grep -v -- '-ign2027' | head -1 || true)
+    f=$(ls -t "$ROOT"/ignition-module/build/$pattern 2>/dev/null | grep -v -- '-ign2027' | grep -v -E -- '-(demo|showcase)' | head -1 || true)
     [ -n "$f" ] || die "no built module in ignition-module/build/ (see docs/building.md)"
     echo "$f"
 }

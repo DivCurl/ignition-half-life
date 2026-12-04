@@ -126,6 +126,10 @@ public class HalfLifeServlet extends HttpServlet {
             StatsRoutes.get(m, path, req, resp);
             return;
         }
+        if (path.startsWith("demo/") && GatewayHook.extension() != null) {   // the demo build's routes
+            GatewayHook.extension().handle(path.substring(5), false, existingPlayer(req), m != null && isAdmin(m, req), req, resp);
+            return;
+        }
         switch (path) {
             case "": {
                 String id = playerId(req, resp);
@@ -137,6 +141,14 @@ public class HalfLifeServlet extends HttpServlet {
                 if (m != null && !playAllowed(m, req)) {   // the start page asks for the play password
                     resp.sendRedirect(BASE + "/?play=1");
                     return;
+                }
+                if (GatewayHook.extension() != null) {   // a build with an extension (the demo build): its script too
+                    byte[] page = resource("/client/play.html");
+                    if (page != null) {
+                        html(resp, new String(page, StandardCharsets.UTF_8)
+                                .replace("</body>", GatewayHook.extension().playPageExtra() + "</body>"));
+                        return;
+                    }
                 }
                 client("play.html", req, resp);
                 return;
@@ -363,6 +375,10 @@ public class HalfLifeServlet extends HttpServlet {
         }
         if (StatsRoutes.handles(path)) {
             StatsRoutes.post(m, path, req, resp);
+            return;
+        }
+        if (path.startsWith("demo/") && GatewayHook.extension() != null) {   // the demo build's routes
+            GatewayHook.extension().handle(path.substring(5), true, existingPlayer(req), isAdmin(m, req), req, resp);
             return;
         }
         if (path.equals("metrics")) {   // a page's report or diagnostics event (Metrics)

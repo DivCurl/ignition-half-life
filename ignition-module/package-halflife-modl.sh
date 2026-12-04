@@ -3,7 +3,7 @@
 # GNU General Public License v3 or later, with an additional permission for the Half-Life SDK's game libraries; see LICENSE and LICENSE-EXCEPTION.
 #
 # package-halflife-modl.sh
-# Packages the Half-Life Perspective Ignition module into a deployable .modl file.
+# Packages the Half-Life Perspective Ignition module into deployable .modl files.
 #
 # Run from the repo root or the ignition-module directory:
 #   bash ignition-module/package-halflife-modl.sh
@@ -27,10 +27,16 @@
 #         Output: halflife-perspective-vX.Y.Z-ign2027.modl (and -ign2027-signed.modl)
 #   all   both of the above
 #
-# --demo: the demo modules instead, for the chosen target(s). This port has no demo build yet, so
-#         it stops with a message.
-# --all:  everything this port makes: both targets, release, and demo once there is one (for now,
-#         the same as --target all).
+# --demo: the showcase modules instead, for the chosen target(s):
+#         halflife-perspective-vX.Y.Z-showcase.modl (-ign2027-showcase.modl for 2027), named
+#         "Ignition Half-Life Showcase" with the release's module id (installing one replaces the
+#         other). Kept locally; showcase modules are not released.
+# --all:  everything this port makes: both targets, release and demo.
+#
+# Release modules come from gateway/target/gateway.jar (mvn clean package), demo modules from
+# gateway/target-demo/gateway.jar (mvn -Pdemo clean package). Each jar is checked first: its browser
+# client and match server must be exactly the client and server builds, and a release jar must hold
+# none of the demo's code (scripts/lib/check-jar-demo.py), a demo jar all of it.
 #
 # Usage: bash ignition-module/package-halflife-modl.sh [--target 8.3|2027|all] [--demo] [--all] [--no-sign]
 
@@ -39,9 +45,8 @@ set -e
 # Declared minimum Ignition version for the 2027.x build.
 IGN2027_MIN_VERSION="2027.2.0"
 
-# This port has no demo build yet. One that comes sets this to 1 and makes its module in
-# build_module (the --demo branch there).
-HAS_DEMO=0
+# The demo build (gateway/src/demo, Maven profile "demo"): see docs/building.md
+HAS_DEMO=1
 
 NO_SIGN=0
 TARGET="8.3"
@@ -95,20 +100,28 @@ else
     VER=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' "$SCRIPT_DIR/module.xml" | head -1)
 fi
 
-# Verify all inputs exist before touching anything (a missing JAR must not yield a partial .modl)
-# gateway.jar (with the browser client inside); any further jars module.xml lists, which the gateway build
-# copies to gateway/target/lib/ as <groupId>.<artifactId>.jar. Every jar module.xml lists must exist.
+# A build's inputs: gateway.jar (with the browser client inside) and any further jars module.xml
+# lists, which the gateway build copies to its lib/ as <groupId>.<artifactId>.jar. The release's
+# come from gateway/target/, the demo's (FLAVOR demo) from gateway/target-demo/.
 JARS=$(sed -n 's:.*<jar scope="[A-Z]*">\(.*\)</jar>.*:\1:p' "$SCRIPT_DIR/module.xml")
-jar_path() { if [ "$1" = "gateway.jar" ]; then echo "$SCRIPT_DIR/gateway/target/gateway.jar"; else echo "$SCRIPT_DIR/gateway/target/lib/$1"; fi; }
-for JAR in $JARS; do
-    FROM="$(jar_path "$JAR")"
-    [ -f "$FROM" ] || { echo "ERROR: missing $FROM - build the module first (scripts/build-client.sh, then mvn clean package in ignition-module/)" >&2; exit 1; }
+jar_dir() { if [ "$1" = "demo" ]; then echo "$SCRIPT_DIR/gateway/target-demo"; else echo "$SCRIPT_DIR/gateway/target"; fi; }
+jar_path() { if [ "$2" = "gateway.jar" ]; then echo "$(jar_dir "$1")/gateway.jar"; else echo "$(jar_dir "$1")/lib/$2"; fi; }
+
+# Verify every input before touching anything (a missing or wrong jar must not leave half the set built)
+for FLAVOR in $(printf '%s\n' "${BUILDS[@]}" | cut -d' ' -f2 | sort -u); do
+    HOW="mvn clean package"; [ "$FLAVOR" = "demo" ] && HOW="mvn -Pdemo clean package"
+    for JAR in $JARS; do
+        FROM="$(jar_path "$FLAVOR" "$JAR")"
+        [ -f "$FROM" ] || { echo "ERROR: missing $FROM - build the module first (scripts/build-client.sh, then $HOW in ignition-module/)" >&2; exit 1; }
+    done
+    # The jar's browser client and multiplayer server must be exactly the client and server builds (a
+    # jar built without "clean" can keep a file a build no longer makes; one built before the server
+    # has no server)
+    python -I "$SCRIPT_DIR/../scripts/lib/check-jar-client.py" "$(jar_path "$FLAVOR" gateway.jar)" "$SCRIPT_DIR/../client/build/web" \
+        "$SCRIPT_DIR/../server/build" "$SCRIPT_DIR/../build/gamecode" || exit 1
+    # A release jar holds none of the demo build's code, a demo jar all of it
+    python -I "$SCRIPT_DIR/../scripts/lib/check-jar-demo.py" "$(jar_path "$FLAVOR" gateway.jar)" "$FLAVOR" || exit 1
 done
-# The jar's browser client and multiplayer server must be exactly the client and server builds (a
-# jar built without "clean" can keep a file a build no longer makes; one built before the server
-# has no server)
-python -I "$SCRIPT_DIR/../scripts/lib/check-jar-client.py" "$SCRIPT_DIR/gateway/target/gateway.jar" "$SCRIPT_DIR/../client/build/web" \
-    "$SCRIPT_DIR/../server/build" "$SCRIPT_DIR/../build/gamecode" || exit 1
 
 # Signing: decided once for the whole run
 KEYSTORE="${HALFLIFE_SIGNING_KEYSTORE:-$SCRIPT_DIR/signing/halflife-signing.p12}"
@@ -126,16 +139,13 @@ build_module() {
         MIN_IGN=$(sed -n 's:.*<requiredIgnitionVersion>\(.*\)</requiredIgnitionVersion>.*:\1:p' "$SCRIPT_DIR/module.xml" | head -1)
         SUFFIX=""
     fi
-    if [ "$FLAVOR" = "demo" ]; then
-        # A demo build goes here: its own inputs and a "-demo" in the file name.
-        echo "ERROR: no demo build in this port yet." >&2; exit 1
-    fi
+    [ "$FLAVOR" = "demo" ] && SUFFIX="$SUFFIX-showcase"
 
     echo ""
     echo "============================================================"
     echo "  Half-Life Perspective Module Packager  v$VER"
     echo "============================================================"
-    echo "  Target:  Ignition $TARGET (requires $MIN_IGN+)"
+    echo "  Target:  Ignition $TARGET (requires $MIN_IGN+)$([ "$FLAVOR" = "demo" ] && echo ', demo build')"
     echo "  Source:  $SRC"
     echo "  Stage:   $STAGE"
     echo "  Output:  $OUT"
@@ -155,10 +165,11 @@ build_module() {
 
     # Copy module files into staging dir
     cp "$SCRIPT_DIR/module.xml" "$STAGE/module.xml"
-    for JAR in $JARS; do cp "$(jar_path "$JAR")" "$STAGE/$JAR"; done
+    for JAR in $JARS; do cp "$(jar_path "$FLAVOR" "$JAR")" "$STAGE/$JAR"; done
 
-    # Target line: set the declared minimum Ignition version in the STAGED module.xml only
+    # Target line (and the demo's name): set in the STAGED module.xml only
     sed -i.bak "s:<requiredIgnitionVersion>[^<]*</requiredIgnitionVersion>:<requiredIgnitionVersion>$MIN_IGN</requiredIgnitionVersion>:" "$STAGE/module.xml"
+    [ "$FLAVOR" = "demo" ] && sed -i.bak "s:<name>[^<]*</name>:<name>Ignition Half-Life Showcase</name>:" "$STAGE/module.xml"
     rm -f "$STAGE/module.xml.bak"
 
     echo "Staged files:"

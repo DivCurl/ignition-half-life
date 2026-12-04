@@ -11,6 +11,7 @@ the browser, how saves are kept, and why it's built this way.
 - [Game data packs](#game-data-packs)
 - [Saves and settings](#saves-and-settings)
 - [Multiplayer](#multiplayer)
+- [The demo build](#the-demo-build)
 - [Licensing boundary](#licensing-boundary)
 - [Why the game runs in the browser](#why-the-game-runs-in-the-browser)
 
@@ -425,6 +426,53 @@ sequenceDiagram
   players, and the server's replies go nowhere. The warm-up stops once a match has a player: run
   alongside real players, it made their next minute's frames worse. The compiled classes are
   shared by every match, so this happens once per gateway.
+
+---
+
+## The demo build
+
+The demo module ([Deployment](deployment.md#the-demo)) is the release with five classes and a
+script added by a Maven profile (`src/demo/`). The release code knows only an `Extension`
+interface and looks for one class by name at start; a release jar has none (the packaging scripts
+check), so the hooks below do nothing there.
+
+| Hook in the release code | What the demo does with it |
+|---|---|
+| `GatewayHook` start and stop | `DemoExtension` starts after the module and its tags: the guard, the timers, the demo match |
+| `HalfLifeModule`'s match log | Each console line, for `DemoFeatured` |
+| The WebSocket servlet's join | Which browser has which address in which match (the featured player) |
+| `HalfLifeServlet` | Routes under `/system/halflife/demo/`, and a script tag on the play page |
+| `GameTags.provider()` | The demo's folders go in the same `[GameHalfLife]` provider |
+
+| Class | What it does |
+|---|---|
+| `DemoExtension` | Demo mode and its guard, the demo match (crossfire, kept running), the alarms saved on the tags at start (`saveTagConfigsAsync`, as the Designer's tag editor saves), the plant's alarm state for the play page (the alarm manager's status query), the routes |
+| `DemoFeatured` | `Featured/`: asks the followed match `ign_players` (patch 15) 5 times a second, reads the answer from the console by userid, writes what changed, and hands each answer to `DemoDrive`, with the featured player's death cause (from the log's kill lines, without names) and map changes |
+| `DemoDrive` | Every binding of game to plant, in one place, each device named for what it follows: the line's states (waiting, starting up, running, man down, idle for a map), movement to the Stride Pump, the Cardio Fans and Footwork Flow, the magazine to the Ammo Vat, health to the Blood Bank, each shot's damage to the Lead Smelter (TIC-101's process) and damage taken to the Windup Furnace, firing and getting hurt to the Trigger Valve TV-101 and the Pain Valve, and the KPIs. A death counts only when the game counted one, and the level's clock going back is a map restart, so a restart never trips the line. Its table of bindings becomes each tag's documentation |
+| `DemoLoop` | TIC-101, the Lead Smelter's temperature loop with the player as its final control element: the process (each shot's heat by its damage, 0.5 s late, through lags of 2 s and 8 s, 0.6 °C per % of output), a PI twin of the furnace in AUTO (SIMC: Kc 4.6 %/°C, Ti 9 s; the 9mm pistol's magazine and reload), the setpoint (from the dashboard, or a step of its own every 45 s when nobody sets it), WINDUP while the weapon's reload runs, and IAE and time in tolerance over 2 minutes for the player and the twin |
+| `DemoPlant` | `DemoPlant/`: makes the tags, steps TIC-101 four times a second and writes the rest of `DemoDrive`'s values once a second, each when it changes, keeps TIC-101's last two minutes and ten minutes of other history as datasets, and runs the manual trip on the Windup Furnace (a 20 s ramp to 78.6, 2 minutes held, 30 s back) |
+| `DemoLink` | `DemoLink/`: a write handler per command tag (`ManagedTagProvider.registerWriteHandler`), demo mode checked, one command per 2 s, the chat text filtered, TIC-101's setpoint kept to 64 to 74 °C; commands go to the match's server console (`GameServer.command`) |
+| `demo/play.js` | The play page's plant mirror (TIC-101's PV and SP on the faceplate's bar, OUT, the PID's figure, WINDUP and the scores; the line's state), the alarm banner and pulse, from `demo/state` once a second, and the "this browser is featured" claim (the first page keeps it while it's open) |
+
+**Patch 15** gives hlsdk-portable's game code two server console commands: `ign_players` prints a
+line for the match (time in the map, time left, the frag limit, the map) and one per player, numbers
+by userid only (health, armor, frags, deaths, weapon, clip and reserve, position, view angles,
+ground speed, and whether a reload runs: the weapon's own flag, a shotgun's shell by shell too),
+and `ign_say` puts a line in every player's chat area (the engine's `say` reaches
+only their consoles). Only the server's console runs them; clients can't. They're in every build of
+the game code; only the demo build calls them.
+
+**The Perspective project** (`demo/project/GameDemo`, written by `demo/make-project.py`) is stock
+Perspective: flex, coordinate and breakpoint containers, labels, simple gauges, sparklines, a time
+series chart (TIC-101's band a stacked area), P&ID symbols, a cylindrical tank, drawings (the fans, the compass and the radar),
+alarm status tables, buttons and a text field. Every tag binding is indirect through the session
+property `gameProvider`. The fans spin by a keyframe animation in the project's stylesheet, its
+period bound to each fan's `Speed`. The compass is a drawing turned by CSS from `Featured/YawSmooth`,
+which never wraps, so the needle takes the short way round. The radar is a drawing whose elements a
+script transform makes from `Featured/Radar`. TIC-101's faceplate is labels, a drawing whose bar
+follows PV and SP by bindings, buttons that write `DemoLink/TIC101SP` and a progress bar. Two gateway
+tag change scripts, on `Totals/Kills` and `DemoPlant/Line/ManDown`, send each session a message
+whose handler opens a toast popup (one each, so a frag and a man down show together).
 
 ---
 

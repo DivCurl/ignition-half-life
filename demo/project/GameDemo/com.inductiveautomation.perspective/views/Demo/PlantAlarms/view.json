@@ -1,0 +1,245 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1340,
+      "height": 180
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden",
+        "backgroundColor": "#1d2025",
+        "border": "1px solid #2e333a",
+        "borderRadius": "4px",
+        "margin": "0",
+        "height": "100%"
+      }
+    },
+    "position": {
+      "basis": "auto",
+      "grow": 0,
+      "shrink": 1
+    },
+    "children": [
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "rootHead"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "overflow": "hidden",
+            "alignItems": "center",
+            "padding": "0 14px",
+            "borderBottom": "1px solid #4a2617"
+          }
+        },
+        "position": {
+          "basis": "38px",
+          "grow": 0,
+          "shrink": 0
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "rootTitle"
+            },
+            "props": {
+              "text": "Plant alarms",
+              "style": {
+                "color": "#eba585",
+                "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+                "fontSize": "13px",
+                "whiteSpace": "nowrap",
+                "overflow": "hidden",
+                "textOverflow": "ellipsis",
+                "fontWeight": "700",
+                "letterSpacing": "1.5px",
+                "textTransform": "uppercase",
+                "marginRight": "10px"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "rootSub"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "color": "#8b939c",
+                "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+                "fontSize": "12px",
+                "whiteSpace": "nowrap",
+                "overflow": "hidden",
+                "textOverflow": "ellipsis"
+              }
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1,
+              "shrink": 1
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "rootBody"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "hidden",
+            "padding": "8px 14px"
+          }
+        },
+        "position": {
+          "basis": "auto",
+          "grow": 1,
+          "shrink": 1
+        },
+        "children": [
+          {
+            "type": "ia.display.alarmstatustable",
+            "meta": {
+              "name": "PlantAlarms"
+            },
+            "props": {
+              "refreshRate": 1000,
+              "enableShelve": false,
+              "enableDetails": false,
+              "toolbar": {
+                "enabled": true,
+                "enableActiveTab": true,
+                "enableShelvedTab": true,
+                "enableFilter": true,
+                "toggleableFilter": false,
+                "enableFilterResults": false,
+                "enablePreFilters": false,
+                "enableConfiguration": false
+              },
+              "filters": {
+                "active": {
+                  "text": "",
+                  "states": {
+                    "activeUnacked": true,
+                    "activeAcked": true,
+                    "clearUnacked": true,
+                    "clearAcked": false
+                  },
+                  "priorities": {
+                    "diagnostic": false,
+                    "low": true,
+                    "medium": true,
+                    "high": true,
+                    "critical": true
+                  },
+                  "conditions": {
+                    "source": "*DemoPlant*",
+                    "displayPath": "",
+                    "provider": ""
+                  },
+                  "results": {
+                    "enabled": false,
+                    "data": []
+                  }
+                },
+                "shelved": {
+                  "text": "",
+                  "results": {
+                    "enabled": false,
+                    "data": []
+                  }
+                }
+              },
+              "dateFormat": "HH:mm:ss",
+              "pager": {
+                "enabled": false
+              },
+              "columns": {
+                "active": {
+                  "activeTime": {
+                    "enabled": true,
+                    "sort": "none",
+                    "width": 110,
+                    "strictWidth": true,
+                    "order": 0
+                  },
+                  "displayPath": {
+                    "enabled": true,
+                    "sort": "none",
+                    "width": 360,
+                    "strictWidth": false,
+                    "order": 1
+                  },
+                  "priority": {
+                    "enabled": true,
+                    "sort": "descending",
+                    "width": 110,
+                    "strictWidth": true,
+                    "order": 2
+                  },
+                  "state": {
+                    "enabled": true,
+                    "sort": "descending",
+                    "width": 190,
+                    "strictWidth": false,
+                    "order": 3
+                  },
+                  "source": {
+                    "enabled": false,
+                    "sort": "none",
+                    "width": 200,
+                    "strictWidth": false,
+                    "order": 4
+                  },
+                  "name": {
+                    "enabled": false,
+                    "sort": "none",
+                    "width": "",
+                    "strictWidth": false,
+                    "order": 6
+                  },
+                  "eventValue": {
+                    "enabled": true,
+                    "sort": "none",
+                    "width": 90,
+                    "strictWidth": true,
+                    "order": 5
+                  }
+                }
+              },
+              "style": {
+                "backgroundColor": "#1d2025",
+                "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+                "fontSize": "13px"
+              }
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

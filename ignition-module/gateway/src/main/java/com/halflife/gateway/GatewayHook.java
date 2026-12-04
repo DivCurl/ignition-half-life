@@ -47,6 +47,8 @@ public class GatewayHook extends AbstractGatewayModuleHook {
     private static volatile GatewayContext staticContext;
     private static volatile HalfLifeModule module;   // static for servlet access
     private static volatile String ignitionVersion, moduleVersion;
+    /** The build's extension (the demo build's), or null: a release build has none */
+    private static volatile Extension extension;
 
     @Override
     public void setup(GatewayContext context) {
@@ -125,6 +127,17 @@ public class GatewayHook extends AbstractGatewayModuleHook {
             }
         }
 
+        // An extension only some builds carry (the demo build's); a release build has none
+        Extension x = m == null ? null : Extension.load();
+        if (x != null) {
+            try {
+                x.start(gatewayContext, m, m.events.tags());
+                extension = x;
+            } catch (Exception | LinkageError e) {
+                logger.error("Half-Life: extension {} failed to start: {}", x.getClass().getSimpleName(), e.toString(), e);
+            }
+        }
+
         try {
             gatewayContext.getWebResourceManager().addServlet("halflife", HalfLifeServlet.class);
             logger.info("Half-Life: servlet registered at /system/halflife");
@@ -141,6 +154,15 @@ public class GatewayHook extends AbstractGatewayModuleHook {
     @Override
     public void shutdown() {
         logger.info("Half-Life module shutdown BEGIN");
+        Extension x = extension;
+        extension = null;
+        if (x != null) {
+            try {
+                x.stop();
+            } catch (Exception e) {
+                logger.warn("Half-Life: error stopping the extension", e);
+            }
+        }
         HalfLifeModule m = module;
         module = null;
         if (m != null) {
@@ -162,6 +184,11 @@ public class GatewayHook extends AbstractGatewayModuleHook {
     @Override
     public boolean isFreeModule() {
         return true;
+    }
+
+    /** The build's extension, or null (always, in a release build). */
+    static Extension extension() {
+        return extension;
     }
 
     /** The module's state, or null if startup failed or the module isn't running. */

@@ -1,0 +1,426 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1920,
+      "height": 990
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "row",
+      "style": {
+        "overflow": "hidden",
+        "backgroundColor": "#15171b",
+        "padding": "4px"
+      }
+    },
+    "position": {
+      "basis": "auto",
+      "grow": 0,
+      "shrink": 1
+    },
+    "children": [
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Left"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "basis": "auto",
+          "grow": 1,
+          "shrink": 1
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Process"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden",
+                "backgroundColor": "#1d2025",
+                "border": "1px solid #2e333a",
+                "borderRadius": "4px",
+                "margin": "5px"
+              }
+            },
+            "position": {
+              "basis": "290px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "children": [
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "ProcessHead"
+                },
+                "props": {
+                  "direction": "row",
+                  "style": {
+                    "overflow": "hidden",
+                    "alignItems": "center",
+                    "padding": "0 14px",
+                    "borderBottom": "1px solid #4a2617"
+                  }
+                },
+                "position": {
+                  "basis": "38px",
+                  "grow": 0,
+                  "shrink": 0
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "ProcessTitle"
+                    },
+                    "props": {
+                      "text": "Process overview",
+                      "style": {
+                        "color": "#eba585",
+                        "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+                        "fontSize": "13px",
+                        "whiteSpace": "nowrap",
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis",
+                        "fontWeight": "700",
+                        "letterSpacing": "1.5px",
+                        "textTransform": "uppercase",
+                        "marginRight": "10px"
+                      }
+                    },
+                    "position": {
+                      "basis": "auto",
+                      "grow": 0,
+                      "shrink": 0
+                    }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "ProcessSub"
+                    },
+                    "props": {
+                      "text": "",
+                      "style": {
+                        "color": "#8b939c",
+                        "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+                        "fontSize": "12px",
+                        "whiteSpace": "nowrap",
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis"
+                      }
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1,
+                      "shrink": 1
+                    }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "ProcessBadge"
+                    },
+                    "props": {
+                      "text": "Line --",
+                      "style": {
+                        "color": "#eba585",
+                        "fontFamily": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+                        "fontSize": "11px",
+                        "whiteSpace": "nowrap",
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis",
+                        "border": "1px solid #d9541e",
+                        "borderRadius": "10px",
+                        "padding": "1px 9px",
+                        "backgroundColor": "#2a160e"
+                      }
+                    },
+                    "position": {
+                      "basis": "auto",
+                      "grow": 0,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "type": "tag",
+                          "config": {
+                            "mode": "indirect",
+                            "tagPath": "[{p}]DemoPlant/Line/State",
+                            "references": {
+                              "p": "{session.custom.gameProvider}"
+                            },
+                            "fallbackDelay": 2.5
+                          },
+                          "transforms": [
+                            {
+                              "type": "expression",
+                              "expression": "'Line: ' + {value}"
+                            }
+                          ]
+                        }
+                      },
+                      "props.style.color": {
+                        "binding": {
+                          "type": "tag",
+                          "config": {
+                            "mode": "indirect",
+                            "tagPath": "[{p}]DemoPlant/Line/ManDown",
+                            "references": {
+                              "p": "{session.custom.gameProvider}"
+                            },
+                            "fallbackDelay": 2.5
+                          },
+                          "transforms": [
+                            {
+                              "type": "expression",
+                              "expression": "if({value}, '#f0c36a', '#eba585')"
+                            }
+                          ]
+                        }
+                      },
+                      "props.style.borderColor": {
+                        "binding": {
+                          "type": "tag",
+                          "config": {
+                            "mode": "indirect",
+                            "tagPath": "[{p}]DemoPlant/Line/ManDown",
+                            "references": {
+                              "p": "{session.custom.gameProvider}"
+                            },
+                            "fallbackDelay": 2.5
+                          },
+                          "transforms": [
+                            {
+                              "type": "expression",
+                              "expression": "if({value}, '#8a6a1f', '#d9541e')"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "ProcessBody"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "overflow": "hidden",
+                    "padding": "8px 14px"
+                  }
+                },
+                "position": {
+                  "basis": "auto",
+                  "grow": 1,
+                  "shrink": 1
+                },
+                "children": [
+                  {
+                    "type": "ia.display.view",
+                    "meta": {
+                      "name": "ProcessView"
+                    },
+                    "props": {
+                      "path": "Demo/Process",
+                      "useDefaultViewWidth": false,
+                      "useDefaultViewHeight": false,
+                      "style": {
+                        "margin": "0",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "position": {
+                      "basis": "auto",
+                      "grow": 1,
+                      "shrink": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Mid"
+            },
+            "props": {
+              "direction": "row",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "position": {
+              "basis": "230px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "children": [
+              {
+                "type": "ia.display.view",
+                "meta": {
+                  "name": "TrendView"
+                },
+                "props": {
+                  "path": "Demo/Trend",
+                  "useDefaultViewWidth": false,
+                  "useDefaultViewHeight": false,
+                  "style": {
+                    "margin": "0",
+                    "overflow": "hidden"
+                  }
+                },
+                "position": {
+                  "basis": "auto",
+                  "grow": 1,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.view",
+                "meta": {
+                  "name": "KpiView"
+                },
+                "props": {
+                  "path": "Demo/PlantKpis",
+                  "useDefaultViewWidth": false,
+                  "useDefaultViewHeight": false,
+                  "style": {
+                    "margin": "0",
+                    "overflow": "hidden"
+                  }
+                },
+                "position": {
+                  "basis": "360px",
+                  "grow": 0,
+                  "shrink": 0
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.display.view",
+            "meta": {
+              "name": "FeaturedView"
+            },
+            "props": {
+              "path": "Demo/Player/HalfLife",
+              "useDefaultViewWidth": false,
+              "useDefaultViewHeight": false,
+              "style": {
+                "margin": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "position": {
+              "basis": "152px",
+              "grow": 0,
+              "shrink": 0
+            }
+          },
+          {
+            "type": "ia.display.view",
+            "meta": {
+              "name": "AlarmsView"
+            },
+            "props": {
+              "path": "Demo/PlantAlarms",
+              "useDefaultViewWidth": false,
+              "useDefaultViewHeight": false,
+              "style": {
+                "margin": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Right"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "basis": "540px",
+          "grow": 0,
+          "shrink": 0
+        },
+        "children": [
+          {
+            "type": "ia.display.view",
+            "meta": {
+              "name": "GameEventsView"
+            },
+            "props": {
+              "path": "Demo/Game/HalfLife",
+              "useDefaultViewWidth": false,
+              "useDefaultViewHeight": false,
+              "style": {
+                "margin": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            }
+          },
+          {
+            "type": "ia.display.view",
+            "meta": {
+              "name": "GameLinkView"
+            },
+            "props": {
+              "path": "Demo/GameLink/HalfLife",
+              "useDefaultViewWidth": false,
+              "useDefaultViewHeight": false,
+              "style": {
+                "margin": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "position": {
+              "basis": "400px",
+              "grow": 0,
+              "shrink": 0
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

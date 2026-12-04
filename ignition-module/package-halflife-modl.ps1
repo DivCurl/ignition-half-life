@@ -2,7 +2,7 @@
 # GNU General Public License v3 or later, with an additional permission for the Half-Life SDK's game libraries; see LICENSE and LICENSE-EXCEPTION.
 #
 # package-halflife-modl.ps1
-# Packages the Half-Life Perspective Ignition module into a deployable .modl file.
+# Packages the Half-Life Perspective Ignition module into deployable .modl files.
 #
 # Run from PowerShell (ExecutionPolicy Bypass if needed):
 #   powershell -ExecutionPolicy Bypass -File ignition-module\package-halflife-modl.ps1 [-Target 8.3|2027|all] [-Demo] [-All] [-NoSign]
@@ -25,10 +25,16 @@
 #         Output: halflife-perspective-vX.Y.Z-ign2027.modl (and -ign2027-signed.modl)
 #   all   both of the above
 #
-# -Demo: the demo modules instead, for the chosen target(s). This port has no demo build yet, so
-#        it stops with a message.
-# -All:  everything this port makes: both targets, release, and demo once there is one (for now,
-#        the same as -Target all).
+# -Demo: the showcase modules instead, for the chosen target(s):
+#        halflife-perspective-vX.Y.Z-showcase.modl (-ign2027-showcase.modl for 2027), named
+#        "Ignition Half-Life Showcase" with the release's module id (installing one replaces the
+#        other). Kept locally; showcase modules are not released.
+# -All:  everything this port makes: both targets, release and demo.
+#
+# Release modules come from gateway\target\gateway.jar (mvn clean package), demo modules from
+# gateway\target-demo\gateway.jar (mvn -Pdemo clean package). Each jar is checked first: its browser
+# client and match server must be exactly the client and server builds, and a release jar must hold
+# none of the demo's code (scripts\lib\check-jar-demo.py), a demo jar all of it.
 
 param(
     [switch]$NoSign,
@@ -40,9 +46,8 @@ param(
 # Declared minimum Ignition version for the 2027.x build.
 $Ign2027MinVersion = '2027.2.0'
 
-# This port has no demo build yet. One that comes sets this to $true and makes its module in
-# Build-Module (the -Demo branch there).
-$HasDemo = $false
+# The demo build (gateway\src\demo, Maven profile "demo"): see docs\building.md
+$HasDemo = $true
 
 $scriptDir = $PSScriptRoot                              # <repo>/ignition-module/
 $src       = Split-Path $scriptDir -Parent              # <repo>/
@@ -74,27 +79,40 @@ if ($All -and -not $HasDemo) { Write-Host "-All: no demo build in this port yet,
 [xml]$xml = Get-Content (Join-Path $scriptDir 'module.xml')
 $ver = $xml.modules.module.version
 
-# Verify all inputs exist before touching anything (a missing JAR must not yield a partial .modl)
-# gateway.jar (with the browser client inside); any further jars module.xml lists, which the gateway build
-# copies to gateway\target\lib\ as <groupId>.<artifactId>.jar. Every jar module.xml lists must exist.
-$inputs = [ordered]@{ 'module.xml' = Join-Path $scriptDir 'module.xml' }
-foreach ($jar in $xml.modules.module.jar) {
-    $name = $jar.'#text'
-    if ($name -eq 'gateway.jar') { $inputs[$name] = Join-Path $scriptDir 'gateway\target\gateway.jar' }
-    else                         { $inputs[$name] = Join-Path $scriptDir "gateway\target\lib\$name" }
+# A build's inputs: module.xml, gateway.jar (with the browser client inside) and any further jars
+# module.xml lists, which the gateway build copies to its lib\ as <groupId>.<artifactId>.jar. The
+# release's come from gateway\target\, the demo's from gateway\target-demo\.
+function Get-Inputs([bool]$Demo) {
+    $jarDir = if ($Demo) { Join-Path $scriptDir 'gateway\target-demo' } else { Join-Path $scriptDir 'gateway\target' }
+    $in = [ordered]@{ 'module.xml' = Join-Path $scriptDir 'module.xml' }
+    foreach ($jar in $xml.modules.module.jar) {
+        $name = $jar.'#text'
+        if ($name -eq 'gateway.jar') { $in[$name] = Join-Path $jarDir 'gateway.jar' }
+        else                         { $in[$name] = Join-Path $jarDir "lib\$name" }
+    }
+    return $in
 }
-$missing = @($inputs.Values | Where-Object { -not (Test-Path $_) })
-if ($missing) {
-    Write-Host -ForegroundColor Red "ERROR: Missing build output(s) - build the module first (see README):"
-    $missing | ForEach-Object { Write-Host -ForegroundColor Red "  $_" }
-    exit 1
+
+# Verify every input before touching anything (a missing or wrong jar must not leave half the set built)
+foreach ($kind in @($builds | ForEach-Object { $_.Demo } | Sort-Object -Unique)) {
+    $inputs = Get-Inputs $kind
+    $missing = @($inputs.Values | Where-Object { -not (Test-Path $_) })
+    if ($missing) {
+        $how = if ($kind) { 'mvn -Pdemo clean package' } else { 'mvn clean package' }
+        Write-Host -ForegroundColor Red "ERROR: Missing build output(s) - build the module first ($how in ignition-module\; see docs\building.md):"
+        $missing | ForEach-Object { Write-Host -ForegroundColor Red "  $_" }
+        exit 1
+    }
+    # The jar's browser client and multiplayer server must be exactly the client and server builds (a
+    # jar built without "clean" can keep a file a build no longer makes; one built before the server
+    # has no server)
+    $check = Join-Path $scriptDir '..\scripts\lib\check-jar-client.py'
+    & python -I $check $inputs['gateway.jar'] (Join-Path $scriptDir '..\client\build\web') (Join-Path $scriptDir '..\server\build') (Join-Path $scriptDir '..\build\gamecode')
+    if ($LASTEXITCODE -ne 0) { exit 1 }
+    # A release jar holds none of the demo build's code, a demo jar all of it
+    & python -I (Join-Path $scriptDir '..\scripts\lib\check-jar-demo.py') $inputs['gateway.jar'] $(if ($kind) { 'demo' } else { 'release' })
+    if ($LASTEXITCODE -ne 0) { exit 1 }
 }
-# The jar's browser client and multiplayer server must be exactly the client and server builds (a
-# jar built without "clean" can keep a file a build no longer makes; one built before the server
-# has no server)
-$check = Join-Path $scriptDir '..\scripts\lib\check-jar-client.py'
-& python -I $check $inputs['gateway.jar'] (Join-Path $scriptDir '..\client\build\web') (Join-Path $scriptDir '..\server\build') (Join-Path $scriptDir '..\build\gamecode')
-if ($LASTEXITCODE -ne 0) { exit 1 }
 
 # Signing: decided once for the whole run
 $keystore = if ($env:HALFLIFE_SIGNING_KEYSTORE) { $env:HALFLIFE_SIGNING_KEYSTORE } else { Join-Path $scriptDir 'signing\halflife-signing.p12' }
@@ -104,17 +122,14 @@ $sign = (-not $NoSign) -and (Test-Path $keystore)
 function Build-Module([string]$Target, [bool]$Demo) {
     if ($Target -eq '2027') { $minIgn = $Ign2027MinVersion; $suffix = '-ign2027' }
     else                    { $minIgn = $xml.modules.module.requiredIgnitionVersion; $suffix = '' }
-    if ($Demo) {
-        # A demo build goes here: its own inputs and a "-demo" in the file name.
-        Write-Host -ForegroundColor Red "ERROR: no demo build in this port yet."
-        exit 1
-    }
+    if ($Demo) { $suffix += '-showcase' }
+    $inputs = Get-Inputs $Demo
 
     Write-Host ""
     Write-Host "============================================================"
     Write-Host "  Half-Life Perspective Module Packager  v$ver"
     Write-Host "============================================================"
-    Write-Host "  Target:  Ignition $Target (requires $minIgn+)"
+    Write-Host "  Target:  Ignition $Target (requires $minIgn+)$(if ($Demo) { ', demo build' })"
     Write-Host "  Source:  $src"
     Write-Host "  Stage:   $stage"
     Write-Host "  Output:  $out"
@@ -135,10 +150,11 @@ function Build-Module([string]$Target, [bool]$Demo) {
     # Copy module files into staging dir
     foreach ($name in $inputs.Keys) { Copy-Item $inputs[$name] (Join-Path $stage $name) -ErrorAction Stop }
 
-    # Target line: set the declared minimum Ignition version in the STAGED module.xml only
+    # Target line (and the demo's name): set in the STAGED module.xml only
     $stagedXml = Join-Path $stage 'module.xml'
     $text = [IO.File]::ReadAllText($stagedXml)
     $text = $text -replace '<requiredIgnitionVersion>[^<]*</requiredIgnitionVersion>', "<requiredIgnitionVersion>$minIgn</requiredIgnitionVersion>"
+    if ($Demo) { $text = $text -replace '<name>[^<]*</name>', '<name>Ignition Half-Life Showcase</name>' }
     [IO.File]::WriteAllText($stagedXml, $text, [Text.UTF8Encoding]::new($false))
 
     Write-Host "Staged files:"

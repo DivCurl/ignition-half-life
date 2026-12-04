@@ -13,6 +13,7 @@ stats and game events as tags, what the module keeps on disk, and the Docker tes
 - [Multiplayer](#multiplayer)
 - [Stats and the leaderboard](#stats-and-the-leaderboard)
 - [Game events as tags](#game-events-as-tags)
+- [The demo](#the-demo)
 - [On the gateway](#on-the-gateway)
 - [Test gateway in Docker](#test-gateway-in-docker)
 
@@ -352,7 +353,94 @@ change scripts, message handlers) aren't affected.
 
 **Who can see it.** Anyone the gateway lets browse tags (Designer users, Perspective sessions). The
 module writes nothing but its own provider and registers no write handler on it, so the tags are
-meant to be read only (a write from outside wasn't tried).
+meant to be read only (a write from outside wasn't tried). The demo build is the exception: its
+`DemoLink/` command tags take writes ([The demo](#the-demo)).
+
+---
+
+## The demo
+
+A separate build of the module for showing Ignition and the game side by side: a make-believe
+plant that follows the player's game, with real Ignition alarms, a Perspective dashboard showing the
+plant and the match, and buttons in Perspective that reach back into the game. Each of the plant's
+devices is named for what it really measures: the Blood Bank is your health, the Ammo Vat your
+magazine. It's a demo, not a feature: the release module has none of it, and demo modules aren't
+published.
+
+**Building it.** `cd ignition-module && mvn -Pdemo clean package`, then
+`package-halflife-modl.ps1 -Demo` (or `.sh --demo`) makes
+`halflife-perspective-v<version>-showcase.modl`, named "Ignition Half-Life Showcase" with the release's
+module id, so installing one replaces the other. `-All` builds every module there is.
+[Building](building.md#the-demo-build) has the details.
+
+**Running it.** `scripts/setup-ignition-container.sh demo-gw --demo` (or `.ps1 -Demo`) makes a
+Docker gateway with the demo module and the demo's Perspective project (`demo/project/GameDemo`,
+copied in before the gateway's first start), waits for the demo deathmatch, and prints the two
+pages to open:
+
+| Window | Page |
+|---|---|
+| Left | `http://<gateway>:8088/data/perspective/client/GameDemo/overview`: the dashboard (a wide layout from 1200 px, a compact one below, for half a 1920x1080 screen) |
+| Right | `http://<gateway>:8088/system/halflife`: the start page, where the demo deathmatch on crossfire is already running. Join it |
+
+Two windows side by side, not two tabs: a browser stops drawing a hidden tab, and the game with it.
+No login is needed for the dashboard. A second player makes it a proper deathmatch. The demo, about
+four minutes:
+
+| Step | In Perspective | In the game |
+|---|---|---|
+| Before anyone plays | The line says "Waiting for a player": the Stride Pump and Cardio Fans stopped, levels steady | The start page with the demo match |
+| Join and move | The line starts up (pump, then fans, then heat). The Stride Pump runs while you move, the Cardio Fans spin and run down 3 s after you stop, Footwork Flow is your speed. The Featured Player tiles show your health, suit, weapon and ammo, frags, the map and its time, a compass and a radar | The plant mirror panel in the corner: TIC-101 (PV against SP on a bar, OUT, the PID's figure, WINDUP, your score) and the line's state, read live |
+| Fire | Your fire is TIC-101's output. Each shot heats the Lead Smelter by its weapon's damage (a 9mm round counts one, a .357 five, the crossbow fifteen), and about one pistol round a second holds 72 °C. Keep PV within ±2 °C of SP: the faceplate shows OUT (your rate of fire) beside what a PID would do, and IAE and In Tolerance score you against it over 2 minutes. The setpoint steps on its own every 45 s, or the audience moves it with the faceplate's − and +. A reload lights WINDUP. Empty a magazine in a few seconds and PV passes 76.0: "Lead Smelter Overheat", a real High alarm. The Ammo Vat is your magazine, TV-101 opens while you fire, the Pain Valve while you take damage. Damage you take winds up the Windup Furnace (too much at once raises "Integral Windup", a High alarm), and the Blood Bank is your health (Blood Bank Low, a Low alarm, below 25) | A faint red pulse (once every 2 s) and a "HIGH ALARM" banner while a High plant alarm is active |
+| A frag | A toast, "Kill 3: ...", from an ordinary gateway tag change script on `Totals/Kills` | |
+| **Send** a chat line | Game Link's log line: `OK ... DemoLink/Chat` | "PLANT-GW-01: ..." in everyone's chat |
+| Die | The line trips: "Tripped: man down" (Man Down, a Medium alarm, with how you died in its notes) until you respawn, then the start-up again. A "MAN DOWN" toast from a second tag change script, on `Line/ManDown` | The mirror panel says the line tripped |
+| **Acknowledge**, then **Trip: Integral Windup** | The manual trip, whatever the player does: the Windup Furnace's Zone 3 to 78.6 over 20 s, held 2 minutes. **Clear** ends it | The pulse and banner |
+| **Restart Map** | The line idles for the map change (no Man Down: the module sees the level's clock start over), then starts up again | The map starts over, frags from 0 |
+
+**What's in the provider.** The demo adds three folders to `[GameHalfLife]` and turns the game event
+tags on:
+
+| Folder | What |
+|---|---|
+| `DemoPlant/` | The plant: `AmmoVat/Level` (the magazine, %), `BloodBank/Level` (health, %), `FootworkFlow/Rate` (speed, u/s), `StridePump/Running`; the Lead Smelter, heated by the shots fired, with its loop in `LeadSmelter/TIC101/` (`PV`, `SP`, `HiLimit` 76.0, `Band` 2.0, `Out`, `PidOut`, `PidRate`, `Mode`, `Windup`, `NextStepIn`, the scores `Iae`, `IaePid`, `InTol`, `InTolPid`, and `History`, its last two minutes) and `LeadSmelter/TriggerValve/Open`; the Windup Furnace, heated by the damage taken, four zones (`WindupFurnace/Zone1/Temp` ... `Zone4/Temp`, Zone 3 with `SP` 72.0 and `HiLimit` 76.0) and `WindupFurnace/PainValve/Open`; a Cardio Fan on each (`CardioFan/Running`, `Speed`, `Amps`, `Load`); the line (`Line/State`, `ManDown`, `DownCause`); `Kpi/` (the game's counts under plant names: `FragsShipped` frags, `ManDowns` deaths); ten minutes of history for the trend and the tiles (`.../History` datasets, so no historian is needed); and `Trip/Active` and `Trip/Ends` for the manual trip. Each tag's documentation says what in the game drives it, and the dashboard's tooltips show it |
+| `DemoLink/` | The commands, the only tags anyone may write: `TripFurnace`, `ClearTrip`, `TIC101SP` (TIC-101's setpoint, 64 to 74 °C), `Chat` (text), `RestartLevel`, and the read-only `LastCommand`, `LastResult`, `LastTime`, `Refused` |
+| `Featured/` | The player on the presenter's screen (the first play page open, else the first person in the match): `Health`, `Armor` (the HEV suit), `Weapon`, `AmmoClip`, `AmmoReserve`, `Alive`, `Frags`, `Deaths`, `KD`, `Rank`, `Players`, `FragLeader`, `FragLimit`, `Map`, `LevelName`, `LevelTime`, `TimeLeft`, and for the compass and radar `Yaw` (a compass heading: 0 is the map's north, +Y, 90 east, clockwise), `YawSmooth` (the same, not wrapped at 360, for a needle that turns smoothly), `Pitch` (up is positive), `Speed`, `PosX`, `PosY` and `Radar` (the others' offsets and whether they're alive). `Label` is "Player 1": never a name |
+
+The alarms are real Ignition alarms, saved on the tags by the module at each start: Lead
+Smelter Overheat, on TIC-101's PV, and Integral Windup, on the Windup Furnace's Zone 3 (High, manual
+acknowledge, above 76.0), Man Down (Medium, manual acknowledge, on `Line/ManDown`, with how in its notes), Blood Bank Low (Low, auto,
+below 25), and the game's own Frag Limit Reached (Diagnostic, auto) on `Totals/FragLimitReached`. No
+notification pipelines. With nobody playing, the plant idles. A frag limit or time limit idles the
+line until the next map.
+
+**Demo mode and its guard.** At its first start the demo module turns demo mode on only on a
+gateway that looks like a demo gateway: no project but `GameDemo` and no tag provider but
+`default`, `System` and `[GameHalfLife]`. Anywhere else it stays off (no plant, no demo match, every
+DemoLink command refused) and says why at `/system/halflife/demo/mode`. An admin logged in to Admin
+Settings can POST `mode=on`, `off` or `auto` there; the setting is kept in
+`user-lib/halflife/demo.properties`.
+
+**The Ignition trial.** A gateway without a license runs a 2-hour trial, and a restart doesn't reset
+it. Reset Trial on the gateway's home page gives 2 hours more (admin login), and the setup script
+prints how long is left. So reset the trial right before presenting.
+
+**Safety.** The screens carry no disclaimers (a Blood Bank fools nobody), so the guard does that
+job, and the demo keeps to itself:
+
+- "Showcase" in the module's name, and the guard above keeps demo mode off a gateway with anything
+  else on it.
+- The plant alarm table's source filter keeps game alarms off it.
+- The module writes nothing but its own provider. Perspective reaches the game only through
+  `DemoLink/`'s fixed commands, one per 2 seconds, and the chat text loses everything the server's
+  console or the game's chat could read as more than text (`;`, `"`, `\`, `$`, `%`, `#`, control
+  characters), at 80 characters at most.
+- The pulse is slow and faint (one fade every 2 seconds, far under three flashes a second), a
+  static tint for browsers set to reduce motion, and [Plant: Off] on the play bar turns the panel,
+  banner and pulse off. No sound.
+- Demo modules stay off real gateways: the guard, the name, and they aren't published.
+
+A demo gateway is a throwaway: make a new one rather than reuse it.
 
 ---
 

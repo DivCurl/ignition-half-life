@@ -165,6 +165,11 @@ final class GameTags {
         return names;
     }
 
+    /** The provider, or null while there is none (the demo build adds its own folders to it). */
+    ManagedTagProvider provider() {
+        return provider;
+    }
+
     boolean providerExists() {
         return provider != null;
     }

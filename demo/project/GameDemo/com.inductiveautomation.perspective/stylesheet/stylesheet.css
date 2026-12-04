@@ -1,0 +1,5 @@
+/* Ignition Half-Life demo: the fans' spin (the process mimic's fans; their period comes from each fan's speed) */
+@keyframes fanspin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

@@ -121,6 +121,10 @@ public class HalfLifeWebSocketServlet extends JettyWebSocketServlet {
                 } else {
                     // whose stats this address's player counts for (null: anonymous)
                     m.events.linked(g.id(), link.address(), ticket.player, ticket.playerName);
+                    Extension x = GatewayHook.extension();
+                    if (x != null) {   // a build with an extension (the demo build's featured player)
+                        x.linked(g.id(), ticket.browser, link.address());
+                    }
                     logger.debug("Half-Life: {} joined match {} as {}", ticket.name, g.id(), link.address());
                 }
             }

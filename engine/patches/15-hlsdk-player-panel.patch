@@ -1,0 +1,103 @@
+diff --git a/dlls/client.cpp b/dlls/client.cpp
+index da2e9e1d..8bfe5242 100644
+--- a/dlls/client.cpp
++++ b/dlls/client.cpp
+@@ -1961,3 +1961,74 @@ int AllowLagCompensation( void )
+ {
+ 	return 1;
+ }
++
++// ignition-half-life: "ign_players", a server console command for the gateway's player panel: one
++// IGNMATCH line (seconds in the map, seconds left of the time limit or -1, the frag limit, the map)
++// and one IGNPLAYER line per player, by userid (never by name): bot, alive, health, armor, frags,
++// deaths, weapon, clip, reserve, origin x y z, view yaw and pitch (the engine's degrees), speed on
++// the ground, reloading (1 while a reload runs, a shotgun's shell by shell too). Numbers, a weapon's
++// class name and the map's name only. Only the server's own console runs it: it is a server
++// command, which a client can't send.
++void IgnPlayers_f( void )
++{
++	float timeLeft = -1.0f;
++	if( timelimit.value > 0.0f )
++	{
++		timeLeft = timelimit.value * 60.0f - gpGlobals->time;
++		if( timeLeft < 0.0f )
++			timeLeft = 0.0f;
++	}
++	g_engfuncs.pfnServerPrint( UTIL_VarArgs( "IGNMATCH %.1f %.1f %d %s\n", gpGlobals->time, timeLeft, (int)fraglimit.value,
++		STRING( gpGlobals->mapname ) ) );
++
++	for( int i = 1; i <= gpGlobals->maxClients; i++ )
++	{
++		CBasePlayer *p = (CBasePlayer *)UTIL_PlayerByIndex( i );
++		if( !p || FNullEnt( p->edict() ) || !p->pev || ( STRING( p->pev->netname ) )[0] == '\0' )
++			continue;
++
++		const char *weapon = "none";
++		int clip = -1, reserve = 0, reloading = 0;
++		CBasePlayerItem *item = p->m_pActiveItem;
++		if( item && item->pev )
++		{
++			weapon = STRING( item->pev->classname );
++			if( !strncmp( weapon, "weapon_", 7 ) )
++				weapon += 7;
++			CBasePlayerWeapon *w = (CBasePlayerWeapon *)item->GetWeaponPtr();
++			if( w )
++			{
++				clip = w->m_iClip;
++				reloading = ( w->m_fInReload || w->m_fInSpecialReload ) ? 1 : 0;
++			}
++			int ammo = item->PrimaryAmmoIndex();
++			if( ammo >= 0 && ammo < MAX_AMMO_SLOTS )
++				reserve = p->m_rgAmmo[ammo];
++		}
++		g_engfuncs.pfnServerPrint( UTIL_VarArgs( "IGNPLAYER %d %d %d %d %d %d %d %s %d %d %.0f %.0f %.0f %.1f %.1f %.0f %d\n",
++			GETPLAYERUSERID( p->edict() ), ( p->pev->flags & FL_FAKECLIENT ) ? 1 : 0,
++			( p->IsAlive() && !p->IsObserver() ) ? 1 : 0, (int)p->pev->health, (int)p->pev->armorvalue,
++			(int)p->pev->frags, p->m_iDeaths, weapon, clip, reserve,
++			p->pev->origin.x, p->pev->origin.y, p->pev->origin.z,
++			p->pev->v_angle.y, p->pev->v_angle.x, p->pev->velocity.Length2D(), reloading ) );
++	}
++}
++
++// ignition-half-life: "ign_say TEXT", a line from the server's console in every player's chat area
++// (the engine's own "say" only reaches their consoles). The text is the gateway's, already kept to
++// printable characters without % or quotes; it is shown as it is, never as a format.
++void IgnSay_f( void )
++{
++	if( CMD_ARGC() < 2 )
++		return;
++
++	char text[192];
++	snprintf( text, sizeof( text ), "%s\n", CMD_ARGS() );
++	for( char *c = text; *c; c++ )
++	{
++		if( *c == '%' || *c == '#' )
++			*c = ' ';
++	}
++	UTIL_ClientPrintAll( HUD_PRINTTALK, text );
++	UTIL_LogPrintf( "Server say \"%s\"\n", CMD_ARGS() );
++}
+diff --git a/dlls/game.cpp b/dlls/game.cpp
+index a81ae5a6..69f38c14 100644
+--- a/dlls/game.cpp
++++ b/dlls/game.cpp
+@@ -463,6 +463,10 @@ cvar_t	sk_player_leg3	= { "sk_player_leg3","1" };
+ cvar_t sv_pushable_fixed_tick_fudge = { "sv_pushable_fixed_tick_fudge", "15" };
+ cvar_t sv_busters = { "sv_busters", "0" };
+ 
++// ignition-half-life: the gateway's server console commands (client.cpp)
++void IgnPlayers_f( void );
++void IgnSay_f( void );
++
+ // Register your console variables here
+ // This gets called one time when the game is initialied
+ void GameDLLInit( void )
+@@ -512,6 +516,8 @@ void GameDLLInit( void )
+ 
+ 	CVAR_REGISTER( &mp_chattime );
+ 	CVAR_REGISTER( &sv_busters );
++	g_engfuncs.pfnAddServerCommand( "ign_players", IgnPlayers_f );	// ignition-half-life
++	g_engfuncs.pfnAddServerCommand( "ign_say", IgnSay_f );	// ignition-half-life
+ 
+ 
+ // REGISTER CVARS FOR SKILL LEVEL STUFF
