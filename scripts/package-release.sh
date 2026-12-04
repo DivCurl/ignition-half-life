@@ -32,6 +32,10 @@ TARGET_SUFFIXES=("" "-ign2027")
 TARGET_NAMES=("Ignition 8.3.0 or later" "Ignition 2027.x")
 SETUP_FILES=(LICENSE LICENSE-EXCEPTION CREDITS.md scripts/import-game-data.ps1 scripts/import-game-data.sh)
 INSTALL_GUIDE=docs/install.md
+# Left out of the source zip: prebuilt binaries and artwork in the upstream trees that no build uses
+SRC_EXCLUDE=(upstream/xash3d-fwgs-src/android/app/src/asan
+    upstream/xash3d-fwgs-src/engine/platform/psvita/sce_sys/livearea/contents/bg.png
+    upstream/xash3d-fwgs-src/Documentation/images)
 SUMMARY="Half-Life in Ignition: the game runs in each player's browser (Xash3D FWGS and Half-Life's game code as WebAssembly, drawing with WebGL), the gateway serves it and keeps the players' saves, and multiplayer matches run their server on the gateway. Bring your own Half-Life game data."
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -177,7 +181,8 @@ LINKS="$SRC/SYMLINKS.txt"
 # Windows can't make them and a zip made there can't hold them; SYMLINKS.txt lists each one with
 # its target (mbedtls has some, in example folders the build doesn't use)
 unpack() {
-    local dir="$1" rev="$2" prefix="${3:-}" entry meta path mode type obj ex=()
+    local dir="$1" rev="$2" prefix="${3:-}" entry meta path mode type obj ex=() x
+    for x in ${SRC_EXCLUDE[@]+"${SRC_EXCLUDE[@]}"}; do ex+=("--exclude=$x"); done
     while IFS= read -r -d '' entry; do
         meta="${entry%%$'\t'*}"; path="${entry#*$'\t'}"
         read -r mode type obj <<< "$meta"
@@ -231,7 +236,10 @@ ${tools%$'\n'}
 
 The game code (hlsdk-portable's client and server, built from \`upstream/hlsdk-portable-src/\`) isn't
 in the modules and isn't released: \`docs/install.md\` says how to build it, and \`gamecode/licenses/\`
-holds its licenses. The other components the modules include (Chicory, ASM, and the compilers' libraries) are under
+holds its licenses. Left out of \`upstream/xash3d-fwgs-src/\`, as no build uses them: the prebuilt
+sanitizer libraries in \`android/app/src/asan/\`, the documentation's screenshots
+(\`Documentation/images/\`, of Half-Life's menus) and the PS Vita start screen
+(\`engine/platform/psvita/sce_sys/livearea/contents/bg.png\`). The other components the modules include (Chicory, ASM, and the compilers' libraries) are under
 permissive licenses; \`CREDITS.md\` lists them with their versions, and the module serves their
 license texts at \`/system/halflife/licenses\`.
 EOF

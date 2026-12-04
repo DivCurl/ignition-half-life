@@ -334,7 +334,9 @@ Releases are GitHub Releases on a version tag (`vX.Y.Z`); binaries never go into
    - the source zip: this repository at the tag, and Xash3D FWGS and hlsdk-portable with their
      submodules at their pins, with `SOURCES.md` (the game code's source is there too, as source:
      its binaries are never released). Their symbolic links (147, in mbedtls's
-     examples) are listed in `SYMLINKS.txt` instead, as tar on Windows can't make them;
+     examples) are listed in `SYMLINKS.txt` instead, as tar on Windows can't make them. Xash3D
+     FWGS's prebuilt sanitizer libraries, documentation screenshots and PS Vita start screen,
+     which no build uses, are left out (`SRC_EXCLUDE`);
    - `SHA256SUMS.txt` and draft release notes.
 
    Without `--publish` it only warns about what would stop a release: uncommitted changes, no tag
